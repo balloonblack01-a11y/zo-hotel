@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow">
+<title>Your stay | Zo Beach Resort Goa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--teal:#0c2a31;--teal2:#123b45;--teal3:#1f5c68;--cream:#f5efe4;--paper:#fbf8f2;--gold:#c9974f;--gold2:#e6c48e;--clay:#a85f33;--ink:#16303a;--muted:#56666d;--line:#e3d9c8;--ok:#1d5b3c;--warn:#8a6420;--bad:#b3261e;
+--serif:"Newsreader",Georgia,serif;--sans:"Figtree","Segoe UI",system-ui,sans-serif;--pad:clamp(18px,4vw,64px);--ease:cubic-bezier(.2,.8,.2,1);--bar:72px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 1rem/1.6 var(--sans);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{width:min(1240px,100%);margin:0 auto;padding:0 var(--pad)}
+.kicker{font-size:.8rem;font-weight:600;color:var(--clay);letter-spacing:.06em;text-transform:uppercase}
+h2{font:400 clamp(2rem,4.2vw,3.2rem)/1.06 var(--serif);letter-spacing:-.02em}
+h2 em,h1 em{font-style:italic;color:var(--clay)}
+.lead{color:var(--muted);max-width:56ch;margin-top:12px}
+.sec{padding:clamp(60px,9vw,120px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid transparent;transition:background-color .25s,transform .25s var(--ease),color .25s}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--teal)}.btn-gold:hover{background:var(--gold2)}
+.btn-dark{background:var(--teal2);color:#fff}.btn-dark:hover{background:var(--teal3)}
+.btn-line{border-color:var(--ink);color:var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
+.btn-white{border-color:rgba(255,255,255,.75);color:#fff;background:rgba(0,0,0,.25)}.btn-white:hover{background:rgba(255,255,255,.18)}
+.btn-red{background:var(--bad);color:#fff}.btn-red:hover{background:#d13a2f}
+.btn-sm{min-height:44px;padding:0 20px;font-size:.92rem}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* top bar */
+.bar{position:fixed;z-index:40;top:0;left:0;right:0;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);color:#fff;transition:background-color .3s,box-shadow .3s}
+.bar.solid{background:rgba(12,42,49,.9);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+.brand{display:flex;align-items:center;gap:10px;font:500 1.2rem var(--serif);text-decoration:none;white-space:nowrap}
+.mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(230,196,142,.75);border-radius:50%;font:italic 1rem var(--serif);color:var(--gold2)}
+.bar-r{display:flex;align-items:center;gap:12px}
+.refpill{font-size:.82rem;letter-spacing:.06em;padding:8px 14px;border:1px solid rgba(255,255,255,.4);border-radius:999px;white-space:nowrap}
+.status-pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#dff0e5;color:var(--ok)}
+.status-pill.cancelled{background:#f7dad7;color:var(--bad)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100dvh;background:#000;color:#fff;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
+.slide.on{opacity:1;visibility:visible}
+.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 8s linear}
+.slide.on>img{transform:scale(1)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.68) 0%,rgba(0,0,0,.4) 42%,rgba(0,0,0,.08) 78%),linear-gradient(0deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,0) 36%),linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 18%)}
+.slide-ui{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,29rem);column-gap:clamp(28px,6vw,100px);align-items:center;padding:calc(var(--bar) + 20px) var(--pad) 200px}
+.slide h1{font:400 clamp(2.1rem,5vw,4.4rem)/1.03 var(--serif);letter-spacing:-.028em;max-width:14ch;text-wrap:balance}
+.slide h1 em,.slide .h1like em{color:var(--gold2)}
+.eyebrow{color:var(--gold2);font-weight:600;font-size:.9rem;margin-bottom:12px}
+.sub{margin:16px 0 26px;max-width:38ch;font-size:clamp(1rem,1.5vw,1.2rem);color:rgba(255,255,255,.9)}
+.sub b{color:var(--gold2);font-weight:600}
+.worry{background:var(--paper);color:var(--ink);border-radius:28px;padding:clamp(22px,3vh,34px);box-shadow:0 30px 70px -30px rgba(5,22,27,.7)}
+.worry .kicker{display:block}
+.worry h3{font:400 clamp(1.5rem,2.4vw,2.1rem)/1.1 var(--serif);margin:6px 0 10px}
+.worry p{color:var(--muted);margin-bottom:18px}
+.worry .btn{width:100%}
+.slide.on .slide-ui>*{animation:rise .9s var(--ease) both}.slide.on .worry{animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-ctrl{position:absolute;z-index:5;left:var(--pad);right:var(--pad);bottom:150px;display:flex;align-items:center;gap:14px}
+.arrow{width:46px;height:46px;border:1px solid rgba(255,255,255,.6);border-radius:50%;display:grid;place-items:center;font-size:1.1rem;color:#fff;transition:background-color .2s}
+.arrow:hover{background:rgba(255,255,255,.2)}
+.dots{display:flex;gap:8px}
+.dots button{width:30px;height:44px;position:relative}
+.dots button::before{content:"";position:absolute;left:0;right:0;top:20px;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
+.dots button i{position:absolute;left:0;top:20px;height:3px;border-radius:2px;background:var(--gold2);width:0}
+.dots button.on i{width:100%;transition:width 6.5s linear}
+.dots button.done i{width:100%}
+.dots.paused button.on i{transition:none}
+.count{font-size:.9rem;opacity:.85;min-width:3.5em}
+.pp{margin-left:auto}
+.hero-foot{position:absolute;z-index:5;left:var(--pad);right:var(--pad);bottom:28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:space-between}
+.hero-rev{display:flex;gap:12px;flex-wrap:wrap}
+.hero-rev blockquote{max-width:270px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);font-size:.82rem;line-height:1.4}
+.hero-rev .st{color:var(--gold2);letter-spacing:2px}
+.hero-rev cite{display:block;font-style:normal;opacity:.75;font-size:.75rem}
+
+/* glance */
+.glance{background:var(--teal2);color:#fff;padding:26px 0}
+.glance .wrap{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:22px;align-items:center}
+.glance small{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.glance b{font:500 1.25rem var(--serif)}
+
+/* reservation */
+.res{background:var(--paper);border:1px solid var(--line);border-radius:32px;padding:clamp(24px,4vw,48px);margin-top:34px;box-shadow:0 40px 70px -50px rgba(12,42,49,.5)}
+.res-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.res-top .ref{font:500 1.5rem var(--serif);letter-spacing:.05em}
+.dates{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;margin:28px 0;padding:24px;background:var(--cream);border-radius:24px}
+.dates .d b{display:block;font:400 clamp(1.4rem,2.8vw,2.1rem) var(--serif)}
+.dates .d span{font-size:.85rem;color:var(--muted)}
+.dates .d:last-child{text-align:right}
+.nl{display:flex;align-items:center;gap:10px;color:var(--clay);font-size:.85rem;font-weight:600;white-space:nowrap}
+.nl::before,.nl::after{content:"";width:clamp(24px,6vw,90px);border-top:2px dashed var(--gold)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cell{padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.cell small{display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--clay);font-weight:600}
+.cell b{font-weight:600}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.panel{padding:20px 22px;border:1px solid var(--line);border-radius:22px;background:#fff}
+.panel h3{font:500 1.2rem var(--serif);margin-bottom:8px}
+.panel p{font-size:.92rem;color:var(--muted)}
+.price{margin-top:24px;border-top:1px solid var(--line);padding-top:8px}
+.price div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.price .tot{font:500 1.5rem var(--serif);border:0;padding-top:16px}
+.res-act{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+
+/* policy */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.step{background:var(--paper);border:1px solid var(--line);border-top-width:5px;border-radius:24px;padding:26px}
+.step.a{border-top-color:#2f8f5b}.step.b{border-top-color:var(--gold)}.step.c{border-top-color:var(--bad)}
+.step b{display:block;font:400 2rem var(--serif)}
+.step.a b{color:var(--ok)}.step.b b{color:var(--warn)}.step.c b{color:var(--bad)}
+.note{margin-top:20px;color:var(--muted);font-size:.92rem}
+
+/* trust */
+.trust-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-weight:600}
+.badge span{color:var(--gold)}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:180px;gap:14px;margin-top:34px}
+.gal figure{position:relative;overflow:hidden;border-radius:24px}
+.gal figure:nth-child(1){grid-column:span 3;grid-row:span 2}
+.gal figure:nth-child(2){grid-column:span 3}
+.gal figure:nth-child(3),.gal figure:nth-child(4){grid-column:span 1.5}
+.gal figure:nth-child(3){grid-column:4/5}.gal figure:nth-child(4){grid-column:5/7}
+.gal figure:nth-child(5){grid-column:span 6;grid-row:span 1;display:none}
+.gal img,.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.gal figure:hover img,.day:hover img,.card-img:hover img{transform:scale(1.06)}
+figcaption{position:absolute;left:12px;bottom:12px;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:.8rem}
+.promises{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.promise{padding:22px;border-radius:22px;background:var(--paper);border:1px solid var(--line)}
+.promise svg{width:30px;height:30px;stroke:var(--clay);fill:none;stroke-width:1.6;margin-bottom:10px}
+.promise b{display:block;font:500 1.15rem var(--serif)}
+.promise span{font-size:.9rem;color:var(--muted)}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.rev{padding:24px;border-radius:24px;background:#fff;border:1px solid var(--line)}
+.rev .st{color:var(--gold);letter-spacing:2px}
+.rev p{margin:8px 0;font-family:var(--serif);font-size:1.15rem;line-height:1.35}
+.rev small{color:var(--muted)}
+.help{margin-top:34px;background:var(--teal);color:#fff;border-radius:32px;padding:clamp(26px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.help h3{font:400 clamp(1.6rem,3vw,2.4rem)/1.1 var(--serif)}
+.help p{color:rgba(255,255,255,.75)}
+.help div:last-child{display:flex;gap:10px;flex-wrap:wrap}
+
+/* view */
+.view{position:relative;min-height:70vh;background:#000 url('img/photo-1520250497591-112f2f40a3f4.jpg') center/cover;overflow:hidden}
+.view::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.35),rgba(0,0,0,0))}
+.pin{position:absolute;z-index:2;left:46%;top:42%;display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;font-size:.9rem}
+.pin i{width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(201,151,79,.7);animation:pulse 2s infinite}
+.pin span{padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.55)}
+@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(201,151,79,0)}100%{box-shadow:0 0 0 0 rgba(201,151,79,0)}}
+.view-card{position:relative;z-index:3;width:min(560px,calc(100% - 2*var(--pad)));margin:-90px var(--pad) 0 auto;background:var(--paper);border-radius:28px;padding:30px;box-shadow:0 30px 60px -30px rgba(5,22,27,.6)}
+.view-card ul{list-style:none;margin-top:14px}
+.view-card li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.view-card li b{min-width:7.5em;color:var(--clay)}
+.view-wrap{padding-bottom:60px}
+
+/* day */
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.day{position:relative;height:clamp(380px,52vw,520px);border-radius:28px;overflow:hidden;color:#fff}
+.day img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.day::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0) 60%)}
+.day div{position:absolute;z-index:2;left:22px;right:22px;bottom:22px}
+.day small{color:var(--gold2);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.day h3{font:400 1.7rem var(--serif)}
+.day p{font-size:.92rem;color:rgba(255,255,255,.85)}
+
+/* arrive */
+.arrive{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.card-img{border-radius:32px;overflow:hidden;aspect-ratio:4/5}
+.nums{list-style:none;margin-top:24px;counter-reset:n}
+.nums li{counter-increment:n;display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.nums li::before{content:counter(n);flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--teal2);color:var(--gold2);font:500 1.1rem var(--serif)}
+.nums b{display:block}.nums span{color:var(--muted);font-size:.92rem}
+
+/* getting here */
+.here{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
+.here .box{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:28px}
+.trav{list-style:none;margin-top:14px}
+.trav li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.trav svg{width:26px;height:26px;stroke:var(--clay);fill:none;stroke-width:1.6;flex:none}
+.trav em{margin-left:auto;font:italic 1.1rem var(--serif)}
+.map{width:100%;height:100%;min-height:280px;border-radius:20px;background:#e8e1d0}
+
+/* faq */
+.faq{max-width:820px;margin-top:30px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:0 22px;margin-bottom:10px}
+.faq summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;font-weight:600}
+.faq summary::after{content:"+";font:300 1.6rem var(--serif);color:var(--clay);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding-bottom:18px;color:var(--muted)}
+
+footer{background:var(--teal2);color:rgba(255,255,255,.78);padding:50px 0 26px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+
+/* assistant */
+.asst{position:fixed;z-index:45;top:var(--bar);right:var(--pad);width:min(400px,calc(100% - 24px));max-height:calc(100dvh - var(--bar) - 16px);display:flex;flex-direction:column;background:var(--paper);border-radius:0 0 26px 26px;box-shadow:0 40px 80px -20px rgba(0,0,0,.55);transform:translateY(-120%);transition:transform .45s var(--ease);visibility:hidden}
+.asst.open{transform:none;visibility:visible}
+.asst header{padding:16px 20px;background:var(--teal2);color:#fff;font:500 1.1rem var(--serif);display:flex;justify-content:space-between;align-items:center}
+.log{flex:1;min-height:200px;max-height:42vh;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:18px;font-size:.93rem;background:#fff;border:1px solid var(--line)}
+.msg.me{align-self:flex-end;background:var(--teal2);color:#fff;border-color:var(--teal2)}
+.msg .btn{margin-top:8px;display:flex}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
+.chips button{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.82rem;font-weight:600}
+.chips button:hover{border-color:var(--gold)}
+.ask{display:flex;gap:8px;padding:0 16px 10px}
+.ask input{flex:1;min-width:0;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font:inherit;background:#fff}
+.ask button{width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--teal);font-weight:700}
+.asst footer{background:none;color:var(--muted);padding:0 16px 14px;font-size:.78rem}
+.asst footer a{color:var(--clay)}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(8,18,22,.62);backdrop-filter:blur(10px)}
+.ov.open{display:flex}
+.dlg{position:relative;width:min(560px,100%);max-height:94dvh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:32px;padding:clamp(26px,5vw,40px);box-shadow:0 60px 140px -40px rgba(0,0,0,.65),inset 0 0 0 1px rgba(201,151,79,.28);animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+.dlg h3{font:400 clamp(1.7rem,4vw,2.3rem)/1.1 var(--serif);margin:8px 0 10px}
+.dlg p{color:var(--muted)}
+.xbtn{position:absolute;top:14px;right:14px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;font-size:1.3rem}
+.prog{height:4px;border-radius:2px;background:var(--line);margin-bottom:20px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s var(--ease)}
+.two-btn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.two-btn .btn{width:100%;padding:0 12px}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{display:block;width:100%;text-align:left;padding:15px 18px;min-height:56px;border:1.5px solid var(--line);border-radius:18px;background:#fff;font-weight:600;transition:border-color .2s}
+.opt:hover,.opt.on{border-color:var(--gold)}
+.opt.on{background:#fbf5e7}
+.offer{margin-top:18px;padding:20px;border-radius:20px;background:#eaf3ec;color:#1f4a31}
+.offer h4{font:500 1.3rem var(--serif);margin-bottom:4px}
+.offer p{color:#2d5a3b}
+.offer .btn{margin-top:12px}
+.carry{display:block;margin:18px auto 0;text-decoration:underline;color:var(--muted);min-height:44px}
+textarea,.dlg input[type=text],.dlg input[type=date]{width:100%;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;font:inherit;background:#fff;color:var(--ink)}
+.ex{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ex small{display:block;color:var(--muted)}
+.stp{display:flex;align-items:center;gap:10px}
+.stp button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:1.2rem}
+.stp output{min-width:1.5em;text-align:center;font-weight:700}
+.warn{padding:14px 16px;border-radius:16px;background:#fdf1d9;color:#6b4a12;margin:14px 0}
+.sumbox{padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line);margin:14px 0}
+.sumbox div{display:flex;justify-content:space-between;padding:5px 0}
+.sumbox .big{font:500 1.8rem var(--serif)}
+.check{width:84px;height:84px;margin:6px auto 10px;display:block}
+.check circle{stroke:var(--ok);stroke-width:3;fill:none;stroke-dasharray:210;stroke-dashoffset:210;animation:dr .7s .1s forwards}
+.check path{stroke:var(--ok);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:dr .5s .7s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.center{text-align:center}
+.toast{position:fixed;z-index:80;left:50%;bottom:24px;transform:translateX(-50%);padding:12px 22px;border-radius:999px;background:var(--teal);color:#fff;display:none}
+
+@media (prefers-color-scheme:dark){
+ .dlg{background:#10242a;color:#f1ebe0;box-shadow:0 60px 140px -40px #000,inset 0 0 0 1px rgba(230,196,142,.3)}
+ .dlg p,.dlg .ex small{color:#b9c6c9}
+ .dlg .opt,.dlg .sumbox,.dlg .stp button,.dlg textarea,.dlg input{background:#17333b;color:#f1ebe0;border-color:#2a4750}
+ .dlg .opt.on{background:#3a2f1c}
+ .xbtn{border-color:#2a4750}.ex{border-color:#2a4750}.prog{background:#2a4750}
+ .offer{background:#17382a;color:#cfe9d8}.offer p{color:#b4d6c0}
+ .warn{background:#3b2f14;color:#f0d79b}.carry{color:#b9c6c9}
+}
+@media (max-width:1000px){
+ .slide-ui{grid-template-columns:1fr;align-content:center;row-gap:18px;padding-bottom:230px}
+ .shade{background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.35) 40%,rgba(0,0,0,.7))}
+ .worry{padding:18px}.worry p{display:none}
+ .glance .wrap{grid-template-columns:1fr 1fr}
+ .grid3,.promises,.revs{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+ .gal figure:nth-child(n){grid-column:auto;grid-row:auto}.gal figure:nth-child(1){grid-column:span 2}
+ .arrive,.here,.panels,.steps{grid-template-columns:1fr}
+ .days{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px}
+ .day{flex:0 0 78%;scroll-snap-align:start}
+ .view-card{margin:-60px auto 0}
+}
+@media (max-width:640px){
+ .hero-foot{flex-direction:column;align-items:flex-start;gap:10px}
+ .refpill{display:none}.bar .brand span.n{display:none}
+ .dates{grid-template-columns:1fr;text-align:center}.dates .d:last-child{text-align:center}.nl{justify-content:center}
+ .grid3,.promises,.revs{grid-template-columns:1fr}
+ .hero-rev blockquote:nth-child(n+2){display:none}
+ .hero-ctrl{bottom:150px}.hero-foot{bottom:16px}.slide-ui{padding-bottom:250px}
+ .two-btn{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="brand" href="index.html" aria-label="Zo Beach Resort Goa home"><span class="mark" aria-hidden="true">Zo</span><span class="n">Zo Beach Resort Goa</span></a>
+  <div class="bar-r">
+    <span class="refpill">Ref <b id="refTop"></b></span>
+    <button class="btn btn-gold btn-sm" id="askBtn" aria-expanded="false" aria-controls="asst">Ask Zo assistant</button>
+  </div>
+</header>
+
+<!-- assistant -->
+<aside class="asst" id="asst" aria-label="Zo assistant">
+  <header><span>Zo assistant</span><button class="xbtn" style="position:static;border-color:rgba(255,255,255,.4);color:#fff" id="asstX" aria-label="Close assistant">×</button></header>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="chips" id="chips"><button data-q="extras">Extras</button><button data-q="hotel">The hotel</button><button data-q="reviews">Guest reviews</button><button data-q="room">Room requests</button><button data-q="faq">Questions</button></div>
+  <form class="ask" id="askForm"><label class="sr" for="askIn">Your question</label><input id="askIn" placeholder="Ask about your stay" autocomplete="off"><button aria-label="Send">→</button></form>
+  <footer>AI assistant. Our team confirms any change to your booking. <a href="mailto:stay@zohotel.example">stay@zohotel.example</a></footer>
+</aside>
+
+<main>
+<!-- 2 HERO -->
+<section class="hero" id="hero" aria-roledescription="carousel" aria-label="Looking after your stay">
+  <div id="slides"></div>
+  <div class="hero-ctrl">
+    <button class="arrow" id="prev" aria-label="Previous slide">←</button>
+    <button class="arrow" id="next" aria-label="Next slide">→</button>
+    <div class="dots" id="dots"></div>
+    <span class="count" id="count" aria-live="off">1 / 5</span>
+    <button class="arrow pp" id="pp" aria-label="Pause slideshow">❚❚</button>
+  </div>
+  <div class="hero-foot">
+    <div class="hero-rev">
+      <blockquote><span class="st">★★★★★</span> "Woke up to the sea every morning."<cite>Meera, Pune</cite></blockquote>
+      <blockquote><span class="st">★★★★★</span> "Check-in took two minutes."<cite>Arjun, Bengaluru</cite></blockquote>
+      <blockquote><span class="st">★★★★★</span> "The team fixed our dates in one call."<cite>Sana, Delhi</cite></blockquote>
+    </div>
+    <button class="btn btn-white" data-cancel>Cancel booking</button>
+  </div>
+</section>
+
+<!-- 3 GLANCE -->
+<section class="glance" aria-label="At a glance"><div class="wrap">
+  <div><small>Check-in</small><b id="gIn"></b></div><div><small>Check-out</small><b id="gOut"></b></div>
+  <div><small>Room</small><b id="gRoom"></b></div><div><small>Guests</small><b id="gGuests"></b></div>
+  <a class="btn btn-gold btn-sm" href="#reservation">View reservation</a>
+</div></section>
+
+<!-- 4 RESERVATION -->
+<section class="sec" id="reservation"><div class="wrap">
+  <p class="kicker">Your reservation</p><h2>Everything for <em>your stay.</em></h2>
+  <div class="res reveal" id="resCard"></div>
+</div></section>
+
+<!-- 5 POLICY -->
+<section class="sec" style="padding-top:0" id="policy"><div class="wrap">
+  <p class="kicker">Cancellation policy</p><h2>Simple, honest <em>and fair.</em></h2>
+  <div class="steps reveal" id="steps"></div>
+  <p class="note">Refunds go back to your original payment method within 5 to 7 working days. Times are counted before 15:00 check-in on the arrival date.</p>
+</div></section>
+
+<!-- 6 TRUST -->
+<section class="sec" style="background:var(--paper)" id="trust"><div class="wrap">
+  <div class="trust-head"><div><p class="kicker">Why guests trust us</p><h2>Loved by guests, <em>every season.</em></h2></div><div class="badge"><span>★</span> 4.8 from 1,240 reviews</div></div>
+  <div class="gal reveal">
+    <figure><img loading="lazy" src="img/photo-1571896349842-33c89424de2d.jpg" alt="Pool at dusk"><figcaption>Pool</figcaption></figure>
+    <figure><img loading="lazy" src="img/photo-1590490360182-c33d57733427.jpg" alt="Executive suite"><figcaption>Suite</figcaption></figure>
+    <figure><img loading="lazy" src="img/photo-1520250497591-112f2f40a3f4.jpg" alt="Beach view"><figcaption>View</figcaption></figure>
+    <figure><img loading="lazy" src="img/photo-1566073771259-6a8506099945.jpg" alt="Terrace"><figcaption>Terrace</figcaption></figure>
+    <figure><img loading="lazy" src="img/photo-1618773928121-c32242e63f39.jpg" alt="Sunset room"><figcaption>Sunset</figcaption></figure>
+  </div>
+  <div class="promises reveal">
+    <div class="promise"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>Best rate, direct</b><span>Our lowest price, always.</span></div>
+    <div class="promise"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Clear refunds</b><span>See what you get back first.</span></div>
+    <div class="promise"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></svg><b>Real people</b><span>A team that answers, day and night.</span></div>
+    <div class="promise"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Steps from the sea</b><span>Calangute beach is next door.</span></div>
+  </div>
+  <div class="revs reveal">
+    <div class="rev"><span class="st">★★★★★</span><p>"The best pool I have ever woken up beside."</p><small>Meera, Pune</small></div>
+    <div class="rev"><span class="st">★★★★★</span><p>"Plans changed, and they simply moved our dates."</p><small>Sana, Delhi</small></div>
+    <div class="rev"><span class="st">★★★★☆</span><p>"Warm staff, lovely rooms, great breakfast."</p><small>Arjun, Bengaluru</small></div>
+  </div>
+  <div class="help reveal"><div><h3>Need help? Our team is here 24/7.</h3><p>Call or write any time, before or during your stay.</p></div><div><a class="btn btn-gold" href="tel:+910000000000">Call us</a><a class="btn btn-white" href="mailto:stay@zohotel.example">Email us</a></div></div>
+</div></section>
+
+<!-- 7 VIEW -->
+<section class="view-wrap" aria-label="The view">
+  <div class="view" role="img" aria-label="Panoramic view of the beach and pool"><div class="pin"><i></i><span>Your room faces this way</span></div></div>
+  <div class="view-card reveal"><p class="kicker">The view</p><h2 style="font-size:2rem">Sea on one side, <em>palms on the other.</em></h2>
+    <ul><li><b>Beach</b>Calangute beach, 2 minutes on foot</li><li><b>Pool</b>Open 7:00 to 21:00, towels provided</li><li><b>Sunset</b>Best from the terrace at about 18:15</li></ul></div>
+</section>
+
+<!-- 8 DAY -->
+<section class="sec" id="day"><div class="wrap">
+  <p class="kicker">A day at Zo</p><h2>Slow mornings, <em>golden evenings.</em></h2>
+  <div class="days reveal">
+    <article class="day"><img loading="lazy" src="img/photo-1631049307264-da0ec9d70304.jpg" alt="Morning"><div><small>Morning</small><h3>Breakfast by the pool</h3><p>Fresh fruit, Goan bread and coffee.</p></div></article>
+    <article class="day"><img loading="lazy" src="img/photo-1571896349842-33c89424de2d.jpg" alt="Afternoon"><div><small>Afternoon</small><h3>Sun, sea and spa</h3><p>Swim, walk the beach or book a massage.</p></div></article>
+    <article class="day"><img loading="lazy" src="img/photo-1566073771259-6a8506099945.jpg" alt="Evening"><div><small>Evening</small><h3>Dinner on the terrace</h3><p>Seafood grills and a sunset to remember.</p></div></article>
+  </div>
+</div></section>
+
+<!-- 9 ARRIVE -->
+<section class="sec" style="background:var(--paper)" id="arrive"><div class="wrap arrive">
+  <div class="card-img reveal"><img loading="lazy" src="img/photo-1618773928121-c32242e63f39.jpg" alt="Your room"></div>
+  <div class="reveal"><p class="kicker">Before you arrive</p><h2>Four easy steps.</h2>
+    <ol class="nums"><li><div><b>Online check-in</b><span>Share your ID once and skip the desk queue.</span></div></li><li><div><b>Arrange your transfer</b><span>We can meet you at Goa airport.</span></div></li><li><div><b>Arrival</b><span>Check-in opens at 15:00. Early arrivals are welcome to the lounge.</span></div></li><li><div><b>Enjoy</b><span>Your room, your pace.</span></div></li></ol></div>
+</div></section>
+
+<!-- 10 HERE -->
+<section class="sec" id="here"><div class="wrap">
+  <p class="kicker">Getting here</p><h2>Calangute, <em>North Goa.</em></h2>
+  <div class="here reveal">
+    <div class="box"><b>Zo Beach Resort Goa</b><br><span style="color:var(--muted)">Calangute Beach Road, Calangute, Goa</span>
+      <ul class="trav">
+        <li><svg viewBox="0 0 24 24"><path d="M2 14l20-6-4 8-6-1-3 5-2-5z"/></svg>Goa airport (Mopa)<em>45 min</em></li>
+        <li><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M5 11h14"/></svg>Railway station (Thivim)<em>40 min</em></li>
+        <li><svg viewBox="0 0 24 24"><path d="M3 21V9l6-4v16M9 21V12l6-3v12M15 21h6V8"/></svg>Panaji city centre<em>25 min</em></li>
+      </ul></div>
+    <div class="box" style="padding:12px"><svg class="map" viewBox="0 0 400 300" role="img" aria-label="Simple map showing the hotel near the beach"><rect width="400" height="300" fill="#e8e1d0"/><path d="M0 40 C120 20 200 90 400 60 L400 0 L0 0Z" fill="#cfe3e4"/><path d="M0 120 C150 100 250 170 400 140" stroke="#fff" stroke-width="10" fill="none"/><path d="M180 0 C190 100 160 200 210 300" stroke="#fff" stroke-width="8" fill="none"/><path d="M0 230 L400 200" stroke="#fff" stroke-width="6" fill="none"/><text x="14" y="26" font-size="12" fill="#2f6f78" font-family="Figtree,sans-serif">Arabian Sea</text><g transform="translate(205 135)"><path d="M0 0c-12-14-14-30 0-38 14 8 12 24 0 38z" fill="#c9974f"/><circle cy="-26" r="5" fill="#fff"/></g><text x="222" y="125" font-size="13" font-weight="700" fill="#0c2a31" font-family="Figtree,sans-serif">Zo Beach Resort</text></svg></div>
+  </div>
+</div></section>
+
+<!-- 11 FAQ -->
+<section class="sec" style="padding-top:0" id="faq"><div class="wrap">
+  <p class="kicker">Good to know</p><h2>Your questions, <em>answered.</em></h2>
+  <div class="faq">
+    <details><summary>What time is check-in and check-out?</summary><p>Check-in is from 15:00 and check-out is by 11:00. Ask the assistant about early or late options.</p></details>
+    <details><summary>Is there parking?</summary><p>Yes, free parking for guests, with valet on request.</p></details>
+    <details><summary>Are pets allowed?</summary><p>Small pets are welcome in garden rooms on request. Please tell us before you arrive.</p></details>
+    <details><summary>Is breakfast included?</summary><p>Breakfast is included with Deluxe rooms and above. You can add it to any room as an extra.</p></details>
+    <details><summary>Can I change my dates?</summary><p>Yes. Contact our team and we move your stay free of charge, subject to availability, up to 48 hours before check-in.</p></details>
+    <details><summary>How do refunds work?</summary><p>48 hours or more before check-in: 100%. 24 to 48 hours: 50%. Under 24 hours or no-show: the first night is charged.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="brand" href="index.html"><span class="mark" aria-hidden="true">Zo</span>Zo Beach Resort Goa</a><p style="margin-top:10px">Calangute Beach Road, Goa</p></div>
+  <div><a href="mailto:stay@zohotel.example">stay@zohotel.example</a><br><a href="tel:+910000000000">+91 00000 00000</a><br><a href="index.html">Back to the website</a></div>
+</div></footer>
+
+<!-- modal -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="dlg" id="dlg"><button class="xbtn" id="mX" aria-label="Close">×</button><div id="mBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const TAX=.12, HOTEL='Zo Beach Resort Goa';
+const fmt=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const fshort=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get:()=>{try{return JSON.parse(localStorage.getItem('zo_bookings')||'[]')}catch(e){return[]}},set:v=>localStorage.setItem('zo_bookings',JSON.stringify(v))};
+
+/* ---- booking ---- */
+const addDays=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+let demo=false, B=null;
+(function pick(){
+  const all=store.get().filter(b=>b.hotel===HOTEL||!b.hotel);
+  const q=new URLSearchParams(location.search).get('ref');
+  B=(q&&all.find(b=>b.ref===q.toUpperCase()))||all.filter(b=>b.status!=='Cancelled').pop()||null;
+  if(!B){demo=true;B={ref:'ZO8K2M4Q',status:'Confirmed',hotel:HOTEL,city:'Goa',room:'Deluxe Room',guest:'Guest',email:'guest@example.com',phone:'+91 90000 00000',guests:'2 Guests',checkin:addDays(21),checkout:addDays(24),nights:3,total:Math.round(8900*1.35*3*(1+TAX))}}
+  B.extras=B.extras||[];
+})();
+const extrasTotal=()=>B.extras.reduce((s,e)=>s+e.price*e.qty,0);
+const grand=()=>B.total+extrasTotal();
+const checkinAt=()=>new Date(B.checkin+'T15:00');
+const hrs=()=>(checkinAt()-Date.now())/36e5;
+function refund(){const h=hrs(),t=grand();
+  if(B.status==='Cancelled')return{pct:0,amt:B.refund||0,label:'Cancelled'};
+  if(h>=48)return{pct:100,amt:t,label:'Full refund'};
+  if(h>=24)return{pct:50,amt:t*.5,label:'50% refund'};
+  return{pct:Math.round((1-(t/B.nights)/t)*100),amt:t-t/B.nights,label:'First night is charged'}}
+function persist(){if(demo)return;const all=store.get(),i=all.findIndex(x=>x.ref===B.ref);if(i>-1){all[i]=B;store.set(all)}}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+
+/* ---- fill page ---- */
+function fill(){
+  $('#refTop').textContent=B.ref;
+  $('#gIn').textContent=fshort(new Date(B.checkin+'T12:00'));$('#gOut').textContent=fshort(new Date(B.checkout+'T12:00'));
+  $('#gRoom').textContent=B.room;$('#gGuests').textContent=B.guests||'2 Guests';
+  const cancelled=B.status==='Cancelled';
+  const sub=B.total/(1+TAX),tax=B.total-sub,rate=sub/B.nights;
+  $('#resCard').innerHTML=`
+   <div class="res-top"><div><span class="kicker">Booking reference</span><div class="ref">${esc(B.ref)}</div></div><span class="status-pill ${cancelled?'cancelled':''}">${cancelled?'Cancelled':'Confirmed'}</span></div>
+   ${demo?'<p class="note">This is a sample reservation. Make a booking on the Find &amp; Reserve page to see your own.</p>':''}
+   <div class="dates"><div class="d"><span>Check-in from 15:00</span><b>${fmt(B.checkin)}</b></div><div class="nl">${B.nights} night${B.nights>1?'s':''}</div><div class="d"><span>Check-out by 11:00</span><b>${fmt(B.checkout)}</b></div></div>
+   <div class="grid3"><div class="cell"><small>Room</small><b>${esc(B.room)}</b></div><div class="cell"><small>Guests</small><b>${esc(B.guests||'2 Guests')}</b></div><div class="cell"><small>Bed</small><b>${/Classic/.test(B.room)?'Queen':'King'} bed</b></div></div>
+   <div class="panels"><div class="panel"><h3>Guest details</h3><p>${esc(B.guest)}<br>${esc(B.email)}<br>${esc(B.phone||'')}</p></div><div class="panel"><h3>Payment</h3><p>Pay at the hotel. This demo takes no payment.<br>Hotel: ${HOTEL}</p></div></div>
+   <div class="price"><div><span>Room rate × ${B.nights} night${B.nights>1?'s':''} (${inr(rate)})</span><span>${inr(sub)}</span></div><div><span>Taxes (12%)</span><span>${inr(tax)}</span></div>
+   ${B.extras.map(e=>`<div><span>${esc(e.name)} × ${e.qty}</span><span>${inr(e.price*e.qty)}</span></div>`).join('')||'<div><span>Extras</span><span>None</span></div>'}
+   <div class="tot"><span>Total</span><span>${inr(grand())}</span></div></div>
+   ${cancelled?`<p class="note">Cancelled${B.cancelledAt?' on '+fshort(new Date(B.cancelledAt)):''}. Refund ${inr(B.refund||0)} within 5 to 7 working days.</p>`:`<div class="res-act"><button class="btn btn-dark btn-sm" data-extras>Add extras</button><button class="btn btn-line btn-sm" data-dates>Change dates</button><button class="btn btn-line btn-sm" data-cancel>Cancel booking</button></div>`}`;
+  const ci=checkinAt(),a=new Date(ci-48*36e5),b=new Date(ci-24*36e5);
+  $('#steps').innerHTML=`<div class="step a"><b>100% refund</b><p>Free cancellation until ${fshort(a)}, 15:00.</p></div><div class="step b"><b>50% refund</b><p>Until ${fshort(b)}, 15:00.</p></div><div class="step c"><b>First night charged</b><p>After ${fshort(b)}, or if you do not arrive. The rest is refunded.</p></div>`;
+  $$('[data-cancel]').forEach(x=>x.onclick=()=>cflow.open());
+  $$('[data-extras]').forEach(x=>x.onclick=()=>extrasModal(false));
+  $$('[data-dates]').forEach(x=>x.onclick=()=>datesModal());
+  observe();
+}
+
+/* ---- hero slides ---- */
+const SL=[
+ {img:'photo-1520250497591-112f2f40a3f4',e:'Your stay is booked',h:'Your beach holiday is <em>almost here.</em>',s:'Calangute, Goa, <b>on the sand.</b>',cta:['Add extras','extras'],k:'Everything set?',w:'Make it yours.',p:'Add breakfast, a transfer or a spa hour in a few taps.',b:['Browse extras','extras']},
+ {img:'photo-1631049307264-da0ec9d70304',e:'Plans changed?',h:'We will find a date <em>that works.</em>',s:'Change your dates for <b>free</b> up to 48 hours before.',cta:['Change my dates','dates'],k:'Plans changed?',w:'Move your stay, free.',p:'No change fee. Just pick new dates and we confirm.',b:['Change dates','dates']},
+ {img:'photo-1590490360182-c33d57733427',e:'Worried about the room?',h:'The right room, <em>just for you.</em>',s:'Upgrade or <b>add a request.</b>',cta:['Room requests','room'],k:'Worried about the room?',w:'Upgrade or request.',p:'High floor, extra pillows, a quiet corner. Tell us.',b:['Make a request','room']},
+ {img:'photo-1571896349842-33c89424de2d',e:'Arriving late?',h:'Come when you can. <em>We will wait.</em>',s:'Check-in is open <b>24 hours.</b>',cta:['Tell us your time','late'],k:'Arriving late?',w:'24-hour check-in.',p:'Land at midnight and still get your key and a warm welcome.',b:['Share arrival time','late']},
+ {img:'photo-1566073771259-6a8506099945',e:'Travelling with family?',h:'Room for <em>everyone you love.</em>',s:'Extra beds and <b>kids\' extras.</b>',cta:['Family extras','family'],k:'Family trip?',w:'Beds, cots and kids\' treats.',p:'Add an extra bed, a cot or a kids\' meal pack.',b:['Add family extras','family']}
+];
+let cur=0,timer=null,paused=false;
+$('#slides').innerHTML=SL.map((s,i)=>`<div class="slide${i?'':' on'}" data-i="${i}" role="group" aria-roledescription="slide" aria-label="${i+1} of 5"><img ${i?'loading="lazy"':''} src="img/${s.img}.jpg" alt=""><div class="shade"></div><div class="slide-ui"><div><p class="eyebrow">${s.e}</p>${i?'<h2 class="h1like"></h2>':''}<h1 ${i?'role="presentation"':''}>${s.h}</h1><p class="sub">${s.s}</p><button class="btn btn-gold" data-go="${s.cta[1]}">${s.cta[0]}</button></div><div class="worry"><span class="kicker">${s.k}</span><h3>${s.w}</h3><p>${s.p}</p><button class="btn btn-dark" data-go="${s.b[1]}">${s.b[0]}</button></div></div></div>`).join('').replace(/<h2 class="h1like"><\/h2>/g,'');
+$('#dots').innerHTML=SL.map((s,i)=>`<button aria-label="Go to slide ${i+1}"><i></i></button>`).join('');
+function show(i){cur=(i+SL.length)%SL.length;$$('.slide').forEach((s,k)=>{s.classList.toggle('on',k===cur);s.setAttribute('aria-hidden',k!==cur)});
+  $$('#dots button').forEach((d,k)=>{d.classList.remove('on','done');if(k<cur)d.classList.add('done');if(k===cur){void d.offsetWidth;d.classList.add('on')}});
+  $('#count').textContent=(cur+1)+' / '+SL.length;auto()}
+function auto(){clearTimeout(timer);if(paused||matchMedia('(prefers-reduced-motion:reduce)').matches)return;timer=setTimeout(()=>show(cur+1),6500)}
+$('#next').onclick=()=>show(cur+1);$('#prev').onclick=()=>show(cur-1);
+$$('#dots button').forEach((d,k)=>d.onclick=()=>show(k));
+$('#pp').onclick=()=>{paused=!paused;$('#pp').textContent=paused?'▶':'❚❚';$('#pp').setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');$('#dots').classList.toggle('paused',paused);paused?clearTimeout(timer):show(cur)};
+$('#hero').addEventListener('mouseenter',()=>{clearTimeout(timer)});$('#hero').addEventListener('mouseleave',auto);
+$('#hero').addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+/* only first slide's h1 is a real heading; the others keep their style */
+$$('.slide h1').forEach((h,i)=>{if(i){const d=document.createElement('p');d.className=h.className;d.innerHTML=h.innerHTML;d.style.cssText='font:400 clamp(2.1rem,5vw,4.4rem)/1.03 var(--serif);letter-spacing:-.028em;max-width:14ch;text-wrap:balance';h.replaceWith(d)}});
+$('#hero').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const k=g.dataset.go;({extras:()=>extrasModal(false),dates:datesModal,room:()=>textModal('Room requests','Tell us what would make your room perfect: floor, bed setup, quiet corner, celebration set-up.','room'),late:()=>textModal('Arriving late?','Share your expected arrival time. Check-in is open 24 hours, and we will keep your room ready.','late'),family:()=>extrasModal(true)})[k]()});
+
+/* ---- scroll behaviour ---- */
+const bar=$('#bar');const sc=()=>bar.classList.toggle('solid',scrollY>40);addEventListener('scroll',sc,{passive:true});sc();
+let io;function observe(){if(!('IntersectionObserver'in window)){$$('.reveal').forEach(e=>e.classList.add('in'));return}io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal:not(.in)').forEach(e=>io.observe(e))}
+
+/* ---- modal engine ---- */
+let lastFocus=null;
+function modal(html){lastFocus=document.activeElement;$('#mBody').innerHTML=html;$('#ov').classList.add('open');document.body.style.overflow='hidden';const t=$('#mTitle');($('#mBody [autofocus]')||$('#mX')).focus()}
+function closeModal(){$('#ov').classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+$('#mX').onclick=closeModal;$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#ov').classList.contains('open'))closeModal();else closeAsst()}
+  if(e.key==='Tab'&&$('#ov').classList.contains('open')){const f=$$('button,input,textarea,a[href],[tabindex]:not([tabindex="-1"])',$('#dlg')).filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+const prog=p=>`<div class="prog" aria-hidden="true"><i style="width:${p}%"></i></div>`;
+
+/* ---- extras ---- */
+const EXTRAS=[{id:'bf',name:'Breakfast',price:600,per:'per person, per day'},{id:'tr',name:'Airport transfer',price:1800,per:'one way'},{id:'lc',name:'Late check-out (until 16:00)',price:1500,per:'per stay'},{id:'sp',name:'Spa hour',price:3200,per:'per person'},{id:'bed',name:'Extra bed',price:1200,per:'per night'},{id:'kid',name:'Kids\' meal pack',price:700,per:'per child, per day'}];
+function extrasModal(family){
+  const list=family?EXTRAS.filter(e=>['bed','kid','bf'].includes(e.id)):EXTRAS;
+  const tmp={};B.extras.forEach(e=>tmp[e.id]=e.qty);
+  const rows=()=>list.map(e=>`<div class="ex"><div><b>${e.name}</b><small>${inr(e.price)} ${e.per}</small></div><div class="stp"><button data-d="-1" data-id="${e.id}" aria-label="Remove one ${e.name}">−</button><output>${tmp[e.id]||0}</output><button data-d="1" data-id="${e.id}" aria-label="Add one ${e.name}">+</button></div></div>`).join('');
+  const total=()=>EXTRAS.reduce((s,e)=>s+(tmp[e.id]||0)*e.price,0);
+  modal(`<p class="kicker">${family?'Family extras':'Extras'}</p><h3 id="mTitle">Make it yours</h3><p>Add or remove extras. They are added to your total.</p><div id="exList">${rows()}</div><div class="sumbox"><div><span>Extras total</span><b id="exT">${inr(total())}</b></div></div><button class="btn btn-gold" style="width:100%" id="exSave" autofocus>Save extras</button>`);
+  $('#exList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;tmp[id]=Math.max(0,Math.min(9,(tmp[id]||0)+ +b.dataset.d));$('#exList').innerHTML=rows();$('#exT').textContent=inr(total())};
+  $('#exSave').onclick=()=>{B.extras=EXTRAS.filter(e=>tmp[e.id]>0).map(e=>({id:e.id,name:e.name,price:e.price,qty:tmp[e.id]}));persist();fill();closeModal();toast('Extras saved. Total '+inr(grand()))}}
+
+/* ---- change dates ---- */
+function datesModal(){
+  modal(`<p class="kicker">Change dates</p><h3 id="mTitle">Pick new dates</h3><p>Free of charge up to 48 hours before check-in, subject to availability.</p><label class="sr" for="nIn">New check-in</label><input type="date" id="nIn" value="${B.checkin}" min="${addDays(0)}" autofocus><label class="sr" for="nOut">New check-out</label><input type="date" id="nOut" value="${B.checkout}" min="${addDays(1)}"><p id="dErr" style="color:var(--bad);margin-top:8px"></p><button class="btn btn-gold" style="width:100%;margin-top:14px" id="dSave">Request new dates</button>`);
+  $('#dSave').onclick=()=>{const a=$('#nIn').value,b=$('#nOut').value;if(!a||!b||b<=a){$('#dErr').textContent='Check-out must be after check-in.';return}
+    if(hrs()<48){$('#dErr').textContent='Changes are free up to 48 hours before check-in. Please contact the team.';return}
+    B.checkin=a;B.checkout=b;B.nights=Math.round((new Date(b)-new Date(a))/864e5);persist();fill();closeModal();toast('Dates updated. Our team will confirm availability.')}}
+function textModal(t,p,kind){
+  modal(`<p class="kicker">${kind==='late'?'Arrival':'Request'}</p><h3 id="mTitle">${t}</h3><p>${p}</p><label class="sr" for="tm">Your message</label><textarea id="tm" rows="4" placeholder="${kind==='late'?'e.g. Arriving around 01:30':'e.g. High floor, extra pillows'}" autofocus></textarea><button class="btn btn-gold" style="width:100%;margin-top:14px" id="tmS">Send to our team</button>`);
+  $('#tmS').onclick=()=>{if(!$('#tm').value.trim()){$('#tm').focus();return}closeModal();toast('Sent. Our team will confirm shortly.')}}
+
+/* ---- cancellation flow ---- */
+const REASONS={
+ dates:{l:'My dates changed',o:{h:'Move your stay instead',t:'Keep your room and shift the dates, at no cost.',b:['Change my dates',()=>datesModal()]}},
+ price:{l:'It is too expensive',o:{h:'Trim your total',t:'Remove extras or choose a lighter plan to bring the price down.',b:['Review extras',()=>extrasModal(false)]}},
+ other:{l:'I found another place',o:{h:'Let us try to match it',t:'Tell us what you found. Our team will see what we can do.',b:['Talk to the team',()=>{location.href='mailto:stay@zohotel.example?subject=Booking%20'+B.ref}]}},
+ travel:{l:'My travel plans were cancelled',o:{h:'Postpone, no change fee',t:'Keep the value of your stay and come when you can.',b:['Change my dates',()=>datesModal()]}},
+ else:{l:'Something else',o:null}
+};
+const cflow={reason:null,note:'',
+ open(){if(B.status==='Cancelled'){toast('This booking is already cancelled.');return}this.reason=null;this.intro()},
+ intro(){modal(`${prog(20)}<p class="kicker">Before you go</p><h3 id="mTitle">Before you go…</h3><p>Your stay at ${HOTEL} is ${B.nights} night${B.nights>1?'s':''} from ${fmt(B.checkin)}. We would love to help if something is worrying you. Cancelling is always an option.</p><div class="two-btn"><button class="btn btn-dark" id="c1" autofocus>See my options</button><button class="btn btn-line" id="c2">Continue to cancellation</button></div>`);
+  $('#c1').onclick=()=>this.why();$('#c2').onclick=()=>this.confirm()},
+ why(){modal(`${prog(45)}<p class="kicker">Tell us more</p><h3 id="mTitle">What's changed?</h3><div class="opts" id="rs">${Object.entries(REASONS).map(([k,r])=>`<button class="opt${this.reason===k?' on':''}" data-k="${k}">${r.l}</button>`).join('')}</div><div id="rb"></div>`);
+  const draw=()=>{const k=this.reason;if(!k){$('#rb').innerHTML='';return}const r=REASONS[k];$$('#rs .opt').forEach(o=>o.classList.toggle('on',o.dataset.k===k));
+   $('#rb').innerHTML=(r.o?`<div class="offer"><h4>${r.o.h}</h4><p>${r.o.t}</p><button class="btn btn-dark btn-sm" id="ob">${r.o.b[0]}</button></div>`:`<label class="sr" for="why">Your message</label><textarea id="why" rows="3" placeholder="Tell us what happened (optional)">${esc(this.note)}</textarea>`)+`<button class="carry" id="cc">No thanks, continue cancelling</button>`;
+   if(r.o)$('#ob').onclick=()=>{closeModal();setTimeout(r.o.b[1],60)};$('#cc').onclick=()=>{if($('#why'))this.note=$('#why').value;this.confirm()}};
+  $('#rs').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;this.reason=b.dataset.k;draw()};draw()},
+ confirm(){const r=refund(),t=grand();
+  modal(`${prog(75)}<p class="kicker">Last step</p><h3 id="mTitle">Cancel your booking?</h3><div class="warn"><b>This cannot be undone.</b> Your room will be released straight away.</div><div class="sumbox"><div><span>${esc(B.room)}, ${B.nights} night${B.nights>1?'s':''}</span><span>${inr(t)}</span></div><div><span>${r.label}</span><span>${r.pct}%</span></div><div class="big"><span>Refund</span><span>${inr(r.amt)}</span></div></div><p>Refunds go back to your original payment method within 5 to 7 working days.</p><div class="two-btn"><button class="btn btn-line" id="keep" autofocus>Keep my booking</button><button class="btn btn-red" id="do">Cancel my booking</button></div>`);
+  $('#keep').onclick=closeModal;$('#do').onclick=()=>this.done()},
+ done(){const r=refund();B.status='Cancelled';B.refund=Math.round(r.amt);B.reason=this.reason?REASONS[this.reason].l:'Not given';if(this.note)B.note=this.note;B.cancelledAt=new Date().toISOString();persist();fill();
+  modal(`${prog(100)}<div class="center"><svg class="check" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="33"/><path d="M27 43l11 11 20-23"/></svg><h3 id="mTitle">Your booking is cancelled</h3><p>Reference ${esc(B.ref)}. We are sorry to see you go.</p><div class="sumbox"><div class="big"><span>Refund</span><span>${inr(B.refund)}</span></div><div><span>Arrives in</span><span>5 to 7 working days</span></div></div><button class="btn btn-gold" id="dn" autofocus>Close</button></div>`);
+  $('#dn').onclick=()=>{closeModal();$('#reservation').scrollIntoView({behavior:'smooth'})}}
+};
+
+/* ---- assistant ---- */
+const ASK={
+ extras:{t:'We have breakfast, airport transfer, late check-out, spa hours, extra beds and kids\' packs. You can add them any time before arrival.',a:['Add extras',()=>extrasModal(false)]},
+ hotel:{t:'Zo Beach Resort Goa sits on Calangute beach with a pool, a terrace restaurant, a spa and 24-hour front desk.'},
+ reviews:{t:'Guests rate us 4.8 out of 5 from 1,240 reviews. They love the pool, the sea view and the friendly team.'},
+ room:{t:'You can ask for a high floor, a quiet corner, extra pillows or a celebration set-up. Our team confirms each request.',a:['Make a request',()=>textModal('Room requests','Tell us what would make your room perfect.','room')]},
+ faq:{t:'Check-in is from 15:00 and check-out by 11:00. Parking is free. Breakfast is included with Deluxe rooms and above.'},
+ dates:{t:'You can change dates free up to 48 hours before check-in.',a:['Change my dates',datesModal]},
+ cancel:{t:'You can cancel any time. You will see your refund before you confirm.',a:['Cancel booking',()=>cflow.open()]},
+ refund:{t:'48 hours or more before check-in: 100%. 24 to 48 hours: 50%. Under 24 hours: the first night is charged.'},
+ late:{t:'Check-in is open 24 hours. Tell us your arrival time and we will keep your room ready.',a:['Share arrival time',()=>textModal('Arriving late?','Share your expected arrival time.','late')]}
+};
+const keys=[[/extra|breakfast|spa|transfer|bed/,'extras'],[/review|rating/,'reviews'],[/date|postpone|move/,'dates'],[/cancel/,'cancel'],[/refund|money/,'refund'],[/late|midnight|arriv/,'late'],[/room|request|floor|view/,'room'],[/check|park|pet|faq|question|time/,'faq'],[/hotel|pool|beach|where/,'hotel']];
+const log=$('#log');
+function say(t,me,act){const m=document.createElement('div');m.className='msg'+(me?' me':'');m.textContent=t;if(act){const b=document.createElement('button');b.className='btn btn-gold btn-sm';b.textContent=act[0];b.onclick=()=>{closeAsst();act[1]()};m.appendChild(b)}log.appendChild(m);log.scrollTop=log.scrollHeight}
+function reply(k,txt){if(txt)say(txt,true);const r=ASK[k]||{t:'I can help with extras, dates, room requests, refunds and the hotel. For anything else our team is at stay@zohotel.example.'};setTimeout(()=>say(r.t,false,r.a),250)}
+say('Hello! I am the Zo assistant. Ask me about your stay at '+HOTEL+'.');
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b)reply(b.dataset.q,b.textContent)};
+$('#askForm').onsubmit=e=>{e.preventDefault();const v=$('#askIn').value.trim();if(!v)return;$('#askIn').value='';const q=v.toLowerCase();const k=(keys.find(x=>x[0].test(q))||[])[1];reply(k,v)};
+function openAsst(){$('#asst').classList.add('open');$('#askBtn').setAttribute('aria-expanded',true);$('#askIn').focus()}
+function closeAsst(){$('#asst').classList.remove('open');$('#askBtn').setAttribute('aria-expanded',false)}
+$('#askBtn').onclick=()=>$('#asst').classList.contains('open')?closeAsst():openAsst();$('#asstX').onclick=closeAsst;
+
+fill();show(0);observe();
+})();
+</script>
+</body>
+</html>

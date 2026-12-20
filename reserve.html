@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find & Reserve – Zo Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="site.css?v=1">
+</head>
+<body data-page="reserve">
+<header class="topbar" id="topbar">
+  <a class="brand" href="index.html" id="logo"><span class="brand-mark" aria-hidden="true">Zo</span>Zo Hotel</a>
+  <nav class="bar-nav" id="barNav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="rooms.html">Rooms</a>
+    <a class="on" aria-current="page" href="reserve.html">Booking</a>
+    <a href="cancel.html">Cancel Booking</a>
+  </nav>
+  <div class="bar-right">
+    <a class="btn" href="reserve.html" id="bookTop">Book a stay</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<main class="stage" style="--hero:url('img/photo-1520250497591-112f2f40a3f4.jpg')">
+  <div class="shade" aria-hidden="true"></div>
+  <div class="stage-ui">
+    <div class="intro">
+      <p class="eyebrow">Find &amp; Reserve</p>
+      <h1>Your beach stay in Goa starts here.</h1>
+      <p class="intro-sub">Choose your dates and guests, then pick your room at Zo Beach Resort Goa.</p>
+    </div>
+    <div class="card-slot">
+<div class="concern-card"><p class="card-label">Book your stay</p><p class="concern">Choose your dates.</p>
+<form id="searchForm" novalidate>
+<div class="two"><div><label for="checkin">Check-in</label><input type="date" id="checkin" required></div><div><label for="checkout">Check-out</label><input type="date" id="checkout" required></div></div>
+<label for="guests">Guests</label><select id="guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option></select>
+<div class="search-msg"></div>
+<button class="btn card-cta" type="submit">Check rates</button></form></div>
+    </div>
+  </div>
+</main>
+<section class="block" id="hotels" style="padding-top:30px"><div class="wrap">
+  <div class="sec-head"><div><h2>Our Hotel</h2><p class="sub">Zo Beach Resort Goa, Calangute.</p></div></div>
+  <div id="promoBanner" class="note" style="display:none;margin-bottom:14px"></div>
+  <div class="grid g3" id="hotelList"></div>
+</div></section>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">Zo</span>Zo Hotel</a><p class="foot-copy">A beautiful destination for an unforgettable stay. Zo Beach Resort Goa, Calangute.</p>
+      <form class="news" id="news"><label class="sr" for="nEmail">Email</label><input id="nEmail" type="email" placeholder="Your email for updates" required><button class="btn" type="submit">Subscribe</button></form></div>
+    <div><h4>Book</h4><a href="reserve.html">Find &amp; Reserve</a><a href="offers.html">Special Offers</a><a href="rooms.html">Rooms</a></div>
+    <div><h4>Manage</h4><a href="cancel.html">Manage / Cancel Booking</a><a href="policy.html">Cancellation Policy</a></div>
+    <div><h4>Contact</h4><a href="#">Contact us</a><a href="#">FAQs</a><a href="#">Privacy</a></div>
+  </div>
+  <div class="wrap copy">© <span id="year"></span> Zo Hotel. Demo website. Bookings are stored only in your browser.</div>
+</footer>
+<!-- booking modal -->
+<div class="modal" id="bookModal"><div class="dlg">
+  <button class="x" aria-label="Close">×</button>
+  <div id="bookStep">
+    <h3>Complete Your Booking</h3><div class="note" id="mHotel"></div>
+    <form id="bookForm"><div class="form-grid">
+      <div class="field"><label>Room</label><select id="roomType"></select></div>
+      <div class="field"><label>Full name</label><input id="gName" required autocomplete="name"></div>
+      <div class="field"><label>Email</label><input id="gEmail" type="email" required autocomplete="email"></div>
+      <div class="field"><label>Phone</label><input id="gPhone" type="tel" required pattern="[0-9+ ]{7,15}" autocomplete="tel"></div>
+      <div class="field"><label>Promo code (optional)</label><input id="promo" placeholder="EARLY20 or STAY3"><div class="note" id="promoMsg"></div></div>
+    </div>
+    <div class="summary" id="summary"></div>
+    <p class="note" style="margin:10px 0">Free cancellation up to 48 hours before check-in. This is a demo – no payment is taken.</p>
+    <button class="btn" style="width:100%" type="submit">Confirm Booking</button>
+    </form>
+  </div>
+  <div id="doneStep" class="success" style="display:none">
+    <div class="big">✅</div><h3>Booking Confirmed!</h3>
+    <div class="ref" id="doneRef"></div><p id="doneText"></p>
+    <p class="note" style="margin:10px 0">Keep this reference to view or cancel your booking.</p>
+    <a class="btn" href="cancel.html">Manage Booking</a> <button class="btn outline" data-close>Close</button>
+  </div>
+</div></div>
+<script src="script.js?v=6"></script>
+<script src="site.js?v=2"></script>
+</body>
+</html>

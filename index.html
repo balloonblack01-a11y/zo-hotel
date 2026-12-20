@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your stay · Zo Hotel</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0c2a31; --teal-2:#143a43; --cream:#f5efe4; --paper:#fbf8f2; --gold:#c9974f; --clay:#a85f33;
+  --ink:#16292d; --muted:#5b6d70; --line:#e6dccb; --red:#b3372b; --green:#2f7a5b; --amber:#c98a2b;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif; --sans:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r-sm:14px; --r:22px; --r-lg:32px;
+  --shadow:0 18px 50px -20px rgba(12,42,49,.28); --shadow-sm:0 6px 22px -10px rgba(12,42,49,.25);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --bar:72px;
+  /* popup theme (flips in dark mode) */
+  --m-bg:#fbf8f2; --m-fg:#16292d; --m-soft:#f1eadc; --m-line:#e3d8c4; --m-muted:#5b6d70;
+}
+@media (prefers-color-scheme:dark){
+  :root{--m-bg:#10262b; --m-fg:#f3ece0; --m-soft:#183840; --m-line:#27494f; --m-muted:#a9bcbd}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 12px);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--gold);color:var(--teal);padding:10px 16px;border-radius:10px;font-weight:600;transition:top .2s}
+.skip:focus{top:12px}
+svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em}
+.eyebrow{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--clay)}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+section{padding:clamp(64px,9vw,120px) 0}
+.h2{font-size:clamp(2rem,4.4vw,3.6rem);margin:.4em 0 .35em}
+.lead{color:var(--muted);max-width:56ch;font-size:1.06rem}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:48px;padding:.7em 1.5em;border-radius:999px;font-weight:600;font-size:.97rem;transition:transform .25s var(--ease),background .25s,box-shadow .25s,color .25s;text-decoration:none;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--teal);box-shadow:0 10px 24px -10px rgba(201,151,79,.8)}
+.btn-gold:hover{background:#d6a661}
+.btn-teal{background:var(--teal);color:var(--cream)}
+.btn-teal:hover{background:var(--teal-2)}
+.btn-line{border:1.5px solid currentColor}
+.btn-glass{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+.btn-glass:hover{background:rgba(255,255,255,.24)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#9c2c22}
+.btn-sm{min-height:44px;padding:.5em 1.1em;font-size:.9rem}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.linkbtn{text-decoration:underline;text-underline-offset:3px;font-weight:600;min-height:44px;padding:0 6px}
+
+/* photos */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#1c4a54,#c9974f);isolation:isolate}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ph:hover img{transform:scale(1.06)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* top bar */
+.topbar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(20px,3vw);color:#fff;transition:background .35s,backdrop-filter .35s,box-shadow .35s}
+.topbar.solid{background:rgba(12,42,49,.86);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 30px -14px rgba(0,0,0,.5)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.logo{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);font-size:1.05rem;color:var(--gold);letter-spacing:.04em;background:rgba(12,42,49,.35)}
+.brand-name{font-family:var(--serif);font-size:1.3rem;letter-spacing:.01em}
+.top-r{display:flex;align-items:center;gap:12px}
+.ref{font-size:.82rem;opacity:.9;display:flex;flex-direction:column;line-height:1.2;text-align:right}
+.ref b{letter-spacing:.08em;font-size:.9rem}
+.ref span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;color:#fff;background:var(--teal);overflow:hidden}
+.hero-bgs{position:absolute;inset:0}
+.hero-bg{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.hero-bg.on{opacity:1}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 9s linear}
+.hero-bg.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,30,36,.82) 0%,rgba(8,30,36,.45) 50%,rgba(8,30,36,.35) 100%),linear-gradient(0deg,rgba(8,30,36,.85),transparent 40%);pointer-events:none}
+.slides{position:relative;z-index:2;flex:1;display:grid}
+.slide{grid-area:1/1;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;padding:calc(var(--bar) + 40px) max(24px,6vw) 24px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease),visibility 0s .8s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition-delay:.1s,.1s,0s}
+.slide h1{font-size:clamp(2.6rem,6.4vw,5.6rem);max-width:12ch;margin:.25em 0 .2em}
+.slide h1 em{font-style:italic;color:#f0d6a8}
+.slide .sub{color:var(--gold);font-size:clamp(1.05rem,1.8vw,1.35rem);font-weight:500;margin-bottom:1.6em;max-width:34ch}
+.slide .eyebrow{color:#e6b982}
+.wcard{background:var(--cream);color:var(--ink);border-radius:var(--r-lg);padding:30px;max-width:410px;justify-self:end;box-shadow:0 30px 70px -25px rgba(0,0,0,.6)}
+.wcard .q{font-family:var(--serif);font-size:1.9rem;margin:.2em 0 .3em}
+.wcard p{color:var(--muted);margin-bottom:1.1em}
+.wcard .ic{width:46px;height:46px;border-radius:14px;background:var(--teal);color:var(--gold);display:grid;place-items:center;margin-bottom:14px}
+.wcard .btn{width:100%}
+.hero-ctrl{position:relative;z-index:3;display:flex;align-items:center;gap:14px;padding:8px max(24px,6vw) 18px}
+.arrow{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);display:grid;place-items:center;transition:background .25s,transform .25s;color:#fff;background:rgba(255,255,255,.08)}
+.arrow:hover{background:rgba(255,255,255,.22);transform:scale(1.06)}
+.dots{display:flex;gap:4px;align-items:center}
+.dot{width:44px;height:44px;display:grid;place-items:center}
+.dot i{display:block;width:26px;height:4px;border-radius:4px;background:rgba(255,255,255,.4);position:relative;overflow:hidden;transition:width .3s}
+.dot[aria-current="true"] i{width:44px}
+.dot[aria-current="true"] i::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:left;animation:fill var(--dur,6.5s) linear forwards}
+.hero.paused .dot[aria-current="true"] i::after,.hero.static .dot[aria-current="true"] i::after{animation-play-state:paused}
+.hero.static .dot[aria-current="true"] i::after{animation:none}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.counter{font-variant-numeric:tabular-nums;font-size:.95rem;letter-spacing:.1em;opacity:.9;margin-left:auto}
+.hero-foot{position:relative;z-index:3;display:flex;gap:18px;align-items:stretch;padding:0 max(24px,6vw) 34px;flex-wrap:wrap}
+.rv-mini{flex:1 1 240px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);border-radius:var(--r);padding:14px 18px;font-size:.9rem}
+.stars{color:var(--gold);letter-spacing:2px;font-size:.9rem}
+.rv-mini p{margin:.2em 0;line-height:1.45}
+.rv-mini small{opacity:.75}
+.cancel-hero{align-self:center;flex:none;border:2px solid rgba(255,255,255,.85);color:#fff;background:linear-gradient(90deg,#404a4f,#2f393b);min-height:52px;padding:.8em 1.7em}
+.cancel-hero:hover{background:#242d30}
+.btn-slate{background:linear-gradient(90deg,#404a4f,#2f393b);color:#fff;border:2px solid transparent}.btn-slate:hover{background:#242d30}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:.45em;padding:.35em .9em;border-radius:999px;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;background:#dff1e7;color:#1f6246}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.badge.cancelled{background:#f7dcd8;color:#8d2a20}
+
+/* glance */
+.glance{padding:0;margin-top:-54px;position:relative;z-index:5}
+.glance-in{background:var(--teal);color:var(--cream);border-radius:var(--r-lg);padding:26px 34px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:20px;align-items:center;box-shadow:var(--shadow)}
+.gl small{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.gl b{font-family:var(--serif);font-weight:400;font-size:1.35rem}
+
+/* reservation */
+.res{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;margin-top:36px}
+.res-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:22px 34px;background:var(--cream);border-bottom:1px solid var(--line)}
+.res-head .refno{font-size:.88rem;color:var(--muted)}
+.res-head .refno b{color:var(--ink);letter-spacing:.08em}
+.dates{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:34px}
+.dt small{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--clay)}
+.dt .d{font-family:var(--serif);font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.1}
+.dt .w{color:var(--muted);font-size:.9rem}
+.dt.r{text-align:right}
+.nights{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85rem;font-weight:600}
+.nights::before,.nights::after{content:"";flex:1;border-top:2px dashed var(--gold)}
+.nights span{padding:.3em .9em;border:1px solid var(--line);border-radius:999px;background:var(--paper);white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact{padding:20px 34px;display:flex;gap:14px;align-items:center}
+.fact+.fact{border-left:1px solid var(--line)}
+.fact .ic{width:42px;height:42px;border-radius:12px;background:var(--cream);display:grid;place-items:center;color:var(--clay)}
+.fact small{display:block;color:var(--muted);font-size:.78rem}
+.fact b{font-weight:600}
+.panels{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:20px;padding:28px 34px 34px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.panel h3{font-size:1.25rem;margin-bottom:.7em}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.93rem}
+.panel dt{color:var(--muted)}
+.panel dd{text-align:right;font-weight:500}
+.price{width:100%;font-size:.95rem;border-collapse:collapse}
+.price td{padding:6px 0}
+.price td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.price tr.tot td{border-top:1.5px solid var(--ink);padding-top:12px;font-family:var(--serif);font-size:1.5rem}
+.price .mut{color:var(--muted)}
+.res-actions{display:flex;flex-wrap:wrap;gap:12px;padding:0 34px 34px}
+
+/* policy */
+.policy{background:var(--cream)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.pol{background:#fff;border-radius:var(--r);padding:28px;border-top:6px solid var(--c);box-shadow:var(--shadow-sm);position:relative}
+.pol .n{font-family:var(--serif);font-size:3.6rem;line-height:1;color:var(--c);opacity:.9}
+.pol h3{font-size:1.45rem;margin:.3em 0 .2em}
+.pol .when{font-weight:700;color:var(--c);font-size:.9rem;margin-bottom:.5em}
+.pol p{color:var(--muted);font-size:.95rem}
+.pol.now{outline:3px solid var(--c);outline-offset:3px}
+.pol.now::after{content:"You are here";position:absolute;top:-14px;right:18px;background:var(--c);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3em .8em;border-radius:999px}
+.note{margin-top:26px;color:var(--muted);font-size:.92rem;display:flex;gap:10px;align-items:flex-start;max-width:70ch}
+
+/* trust */
+.trust-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:14px;background:var(--teal);color:var(--cream);padding:14px 24px;border-radius:999px}
+.score b{font-family:var(--serif);font-size:2rem;font-weight:400;color:var(--gold)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:240px 240px;gap:16px;margin:40px 0}
+.gallery figure{border-radius:var(--r);position:relative}
+.gallery .g1{grid-column:1/3;grid-row:1/3}
+.gallery .g5{grid-column:3/5}
+.gallery figure.ph{margin:0}
+.gallery figcaption,.cap{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(12,42,49,.72);backdrop-filter:blur(6px);color:#fff;font-size:.8rem;padding:.35em .9em;border-radius:999px}
+.gallery .ph::after,.dayc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.35),transparent 45%);z-index:1;pointer-events:none}
+.promises{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:40px}
+.prom{padding:6px 0}
+.prom .ic{width:52px;height:52px;border-radius:16px;background:var(--cream);color:var(--clay);display:grid;place-items:center;margin-bottom:14px}
+.prom h3{font-size:1.3rem;margin-bottom:.2em}
+.prom p{color:var(--muted);font-size:.93rem}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow-sm)}
+.rcard p{font-family:var(--serif);font-size:1.18rem;line-height:1.4;margin:.6em 0 1em}
+.rcard small{color:var(--muted)}
+.help{margin-top:40px;background:var(--teal);color:var(--cream);border-radius:var(--r-lg);padding:38px 44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden}
+.help::before{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(201,151,79,.4);box-shadow:0 0 0 40px rgba(201,151,79,.06)}
+.help h3{font-size:2rem}
+.help p{opacity:.8}
+.help .btns{display:flex;gap:12px;flex-wrap:wrap;position:relative}
+
+/* view */
+.view{padding:0 0 clamp(64px,9vw,120px)}
+.pano{height:min(70vh,640px);border-radius:var(--r-lg);position:relative}
+.pin{position:absolute;left:62%;top:46%;z-index:3;display:flex;align-items:center;gap:10px;background:rgba(251,248,242,.95);color:var(--ink);padding:.5em 1.1em .5em .6em;border-radius:999px;font-size:.88rem;font-weight:600;box-shadow:var(--shadow-sm)}
+.pin::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--clay);box-shadow:0 0 0 0 rgba(168,95,51,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(168,95,51,0)}100%{box-shadow:0 0 0 0 rgba(168,95,51,0)}}
+.vcard{position:relative;z-index:4;width:min(900px,100% - 48px);margin:-90px auto 0;background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow);padding:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.vcard h3{font-size:1.35rem;margin:.4em 0 .2em}
+.vcard p{color:var(--muted);font-size:.93rem}
+.vcard .ic{color:var(--gold);font-size:1.5rem}
+
+/* day */
+.day{background:var(--cream)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.dayc{height:520px;border-radius:var(--r-lg);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.dayc>*{position:relative;z-index:2}
+.dayc .tm{color:#f0d6a8;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.dayc h3{font-size:2rem;margin:.15em 0 .3em}
+.dayc p{font-size:.95rem;opacity:.92}
+
+/* before */
+.before-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.before-g .ph{height:560px;border-radius:var(--r-lg)}
+.ol{list-style:none;padding:0;margin-top:30px;display:grid;gap:22px}
+.ol li{display:grid;grid-template-columns:52px 1fr;gap:18px}
+.ol .num{width:52px;height:52px;border-radius:50%;background:var(--teal);color:var(--gold);font-family:var(--serif);font-size:1.5rem;display:grid;place-items:center}
+.ol h3{font-size:1.35rem;margin-bottom:.1em}
+.ol p{color:var(--muted);font-size:.95rem}
+
+/* getting */
+.getting{background:var(--paper);padding-top:0}
+.get-g{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:stretch}
+.addr{font-family:var(--serif);font-size:1.6rem;margin:.4em 0 1em;line-height:1.3}
+.trav{display:grid;gap:12px}
+.trav div{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 18px}
+.trav .ic{width:44px;height:44px;border-radius:12px;background:var(--cream);color:var(--clay);display:grid;place-items:center}
+.trav b{margin-left:auto;font-family:var(--serif);font-size:1.3rem;font-weight:400}
+.map{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:#e9e3d3;min-height:340px}
+.map svg{width:100%;height:100%;display:block}
+
+.map{position:relative}
+.pin-hit{position:absolute;left:58.7%;top:46.5%;width:56px;height:72px;transform:translate(-50%,-92%);background:transparent;border:0;border-radius:28px;cursor:pointer;z-index:2}
+.pin-hit::after{content:"";position:absolute;left:50%;bottom:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:rgba(201,151,79,.9);animation:pinPulse 2s infinite}
+@keyframes pinPulse{0%{box-shadow:0 0 0 0 rgba(201,151,79,.7)}80%,100%{box-shadow:0 0 0 18px rgba(201,151,79,0)}}
+.pin-hit:focus-visible{outline:3px solid #e6c48e;outline-offset:2px}
+.pin-pop{position:absolute;z-index:3;left:58.7%;top:49%;width:min(280px,calc(100% - 24px));background:#fbf8f2;color:#16303a;border-radius:22px;padding:16px;box-shadow:0 26px 50px -18px rgba(5,22,27,.65);opacity:0;visibility:hidden;transform:translate(-50%,14px) scale(.96);transform-origin:50% 0;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1),visibility .25s}
+.pin-pop.open{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+.pin-pop::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;background:#fbf8f2;transform:rotate(45deg)}
+.pin-pop img{width:100%;height:96px;object-fit:cover;border-radius:14px;margin-bottom:10px;transition:none}
+.pin-pop h3{font:500 1.25rem Newsreader,Georgia,serif}
+.pin-pop p{font-size:.84rem;color:#56666d;margin:2px 0 10px}
+.pin-pop .pp-row{display:flex;gap:8px}
+.pin-pop .pp-row a{flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:999px;font-weight:600;font-size:.85rem;text-decoration:none}
+.pin-pop .pp-a{background:#c9974f;color:#0c2a31}.pin-pop .pp-b{border:1.5px solid #16303a;color:#16303a}
+.pin-pop .pp-x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:0;font-size:1.1rem;cursor:pointer}
+.map:hover img{transform:none}
+@media (prefers-reduced-motion:reduce){.pin-hit::after{animation:none}}
+.map img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .8s var(--ease,ease)}.map:hover img{transform:scale(1.04)}
+
+/* faq */
+.faq{background:var(--cream)}
+.faq-l{max-width:820px;margin:36px auto 0;display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;transition:box-shadow .3s}
+details[open]{box-shadow:var(--shadow-sm)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 22px;min-height:56px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;color:var(--clay);line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 22px 20px;color:var(--muted);animation:fadeUp .4s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* footer */
+footer{background:var(--teal);color:var(--cream);padding:60px 0 34px}
+.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.foot address{font-style:normal;opacity:.85;display:grid;gap:6px;font-size:.95rem}
+.foot a{text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:32px}
+.foot a:hover{color:var(--gold)}
+.legal{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:.8rem;opacity:.65}
+
+/* assistant */
+.assist{position:fixed;top:calc(var(--bar) + 10px);right:max(12px,2vw);width:min(410px,100% - 24px);height:min(640px,100svh - var(--bar) - 24px);z-index:70;background:var(--m-bg);color:var(--m-fg);border-radius:var(--r);box-shadow:0 30px 80px -20px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--m-line);transform:translateY(-16px) scale(.98);opacity:0;visibility:hidden;transition:transform .45s var(--ease),opacity .35s,visibility 0s .45s}
+.assist.open{transform:none;opacity:1;visibility:visible;transition-delay:0s}
+.a-head{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--teal);color:var(--cream)}
+.a-head .logo{width:38px;height:38px;font-size:.95rem}
+.a-head b{display:block;font-family:var(--serif);font-weight:400;font-size:1.15rem;line-height:1.2}
+.a-head small{opacity:.7;font-size:.76rem}
+.a-head .x{margin-left:auto;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.a-head .x:hover{background:rgba(255,255,255,.12)}
+.chat{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.msg{max-width:88%;padding:11px 15px;border-radius:18px;font-size:.93rem;line-height:1.5;animation:fadeUp .35s var(--ease)}
+.msg.bot{background:var(--m-soft);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--teal);color:var(--cream);border-bottom-right-radius:6px;align-self:flex-end}
+.dark-me .msg.me{background:var(--gold)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts .btn{min-height:44px;padding:.4em 1em;font-size:.85rem;background:var(--gold);color:var(--teal)}
+.acts .btn.alt{background:transparent;border:1.5px solid var(--m-line);color:var(--m-fg)}
+.typing{display:flex;gap:4px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--m-muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25;transform:translateY(-3px)}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;border-top:1px solid var(--m-line);scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--m-line);font-size:.86rem;font-weight:600;transition:background .2s,border-color .2s}
+.chips button:hover{border-color:var(--gold);background:var(--m-soft)}
+.a-form{display:flex;gap:8px;padding:10px 14px 8px}
+.a-form input{flex:1;min-height:48px;border-radius:999px;border:1.5px solid var(--m-line);background:var(--m-soft);color:var(--m-fg);padding:0 18px;font:inherit}
+.a-form button{width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--teal);display:grid;place-items:center}
+.a-note{font-size:.74rem;color:var(--m-muted);padding:0 18px 14px;text-align:center}
+.a-note a{color:var(--m-fg);font-weight:600}
+
+/* modal */
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(6,20,24,.62);backdrop-filter:blur(5px);display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.overlay.open{opacity:1;visibility:visible;transition-delay:0s}
+.sheet{position:relative;width:min(560px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--m-bg);color:var(--m-fg);border-radius:var(--r-lg);box-shadow:0 40px 100px -20px rgba(0,0,0,.6);transform:translateY(40px) scale(.97);transition:transform .5s var(--ease)}
+.overlay.open .sheet{transform:none}
+.sheet:focus{outline:none}
+.prog{position:sticky;top:0;height:5px;background:var(--m-line);z-index:3}
+.prog i{display:block;height:100%;background:var(--gold);transition:width .5s var(--ease)}
+.sx{position:absolute;right:12px;top:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;z-index:4;color:var(--m-muted)}
+.sx:hover{background:var(--m-soft)}
+.sb{padding:34px 34px 30px}
+.sb h2{font-size:clamp(1.8rem,4vw,2.3rem);margin:.15em 0 .3em;padding-right:34px}
+.sb p{color:var(--m-muted)}
+.sb .eyebrow{color:var(--gold)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.row2 .btn{width:100%;white-space:normal;text-align:center}
+.stack{display:grid;gap:10px;margin-top:20px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;min-height:56px;padding:12px 18px;border-radius:var(--r-sm);border:1.5px solid var(--m-line);width:100%;transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--gold)}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:var(--m-soft)}
+.opt .ic{color:var(--gold)}
+.offer{margin-top:16px;background:var(--m-soft);border-radius:var(--r-sm);padding:20px;border-left:4px solid var(--gold);animation:fadeUp .4s var(--ease)}
+.offer h3{font-size:1.25rem;margin-bottom:.2em}
+.offer p{font-size:.93rem;margin-bottom:.9em}
+.offer .acts{margin-top:0}
+.offer textarea,.sb textarea,.sb input[type=date],.sb select{width:100%;border:1.5px solid var(--m-line);background:var(--m-bg);color:var(--m-fg);border-radius:12px;padding:12px 14px;font:inherit;margin:0 0 12px}
+.sb label.lbl{display:block;font-size:.82rem;font-weight:600;margin-bottom:4px}
+.carry{display:block;margin:20px auto 0;color:var(--m-muted);text-align:center}
+.back{color:var(--m-muted);font-weight:600;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-8px 0 4px -6px;padding:0 6px}
+.xl{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--m-line)}
+.xl .t{flex:1}
+.xl b{display:block}
+.xl small{color:var(--m-muted)}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--m-line);font-size:1.3rem;display:grid;place-items:center;transition:border-color .2s,background .2s}
+.step button:hover:not([disabled]){border-color:var(--gold);background:var(--m-soft)}
+.step button[disabled]{opacity:.35;cursor:not-allowed}
+.step output{min-width:26px;text-align:center;font-weight:700}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font-family:var(--serif);font-size:1.6rem}
+.warn{display:flex;gap:12px;background:rgba(179,55,43,.12);border:1.5px solid rgba(179,55,43,.5);border-radius:var(--r-sm);padding:16px;margin:18px 0;font-size:.93rem;color:var(--m-fg)}
+.warn .i{color:#d6554a;font-size:1.4rem;margin-top:2px}
+.sum{border:1px solid var(--m-line);border-radius:var(--r-sm);overflow:hidden}
+.sum div{display:flex;justify-content:space-between;gap:14px;padding:12px 16px;font-size:.93rem}
+.sum div+div{border-top:1px solid var(--m-line)}
+.sum .big{background:var(--m-soft);font-family:var(--serif);font-size:1.4rem}
+.done{text-align:center}
+.done .ck{width:96px;height:96px;margin:6px auto 14px}
+.ck circle{fill:none;stroke:var(--green);stroke-width:4;stroke-dasharray:289;stroke-dashoffset:289;animation:draw .8s .1s var(--ease) forwards}
+.ck path{fill:none;stroke:var(--green);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .8s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h2{padding:0}
+.refund{font-family:var(--serif);font-size:3rem;color:var(--gold);line-height:1.1;margin:.2em 0}
+.chk{display:flex;gap:12px;align-items:center;min-height:48px;padding:6px 4px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:26px;z-index:150;transform:translate(-50%,30px);background:var(--teal);color:var(--cream);padding:14px 22px;border-radius:999px;box-shadow:var(--shadow);opacity:0;transition:all .4s var(--ease);pointer-events:none;max-width:calc(100% - 32px);text-align:center;border:1px solid rgba(201,151,79,.5)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* responsive */
+@media(max-width:980px){
+  .slide{grid-template-columns:1fr;gap:22px;align-content:center}
+  .wcard{justify-self:start;max-width:520px}
+  .glance-in{grid-template-columns:1fr 1fr}
+  .glance-in .btn{grid-column:1/-1}
+  .panels{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .fact+.fact{border-left:0;border-top:1px solid var(--line)}
+  .steps3,.revs{grid-template-columns:1fr}
+  .promises{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gallery figure{min-height:200px}
+  .gallery .g1{grid-column:1/3;grid-row:auto;min-height:300px}
+  .gallery .g5{grid-column:1/3}
+  .before-g,.get-g{grid-template-columns:1fr}
+  .before-g .ph{height:380px}
+  .vcard{grid-template-columns:1fr;margin-top:-50px}
+  .days{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-24px;padding:0 24px 12px;scrollbar-width:none}
+  .dayc{flex:0 0 78%;height:460px;scroll-snap-align:center}
+  .ref{display:none}
+}
+@media(max-width:640px){
+  .wrap{width:calc(100% - 36px)}
+  .brand-name{font-size:1.05rem}
+  .top-r .btn span.long{display:none}
+  .slide{padding-top:calc(var(--bar) + 20px)}
+  .slide h1{font-size:2.6rem}
+  .dates{grid-template-columns:1fr;gap:12px;padding:24px}
+  .dt.r{text-align:left}
+  .nights::before{display:none}
+  .fact,.panels{padding-inline:24px}
+  .res-head,.res-actions{padding-inline:24px}
+  .row2{grid-template-columns:1fr}
+  .sb{padding:28px 22px 24px}
+  .glance-in{padding:22px}
+  .help{padding:30px 24px}
+  .promises{grid-template-columns:1fr}
+  .cancel-hero{width:100%}
+  .assist{right:0;left:0;margin:auto;top:var(--bar)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .7 3 2.6 3 5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 13.5 3 11l1-2 8 1 4-5 2 .5-2 6.5 4 1.5-.5 2-6-.5-3 5-2-.5z"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></symbol>
+<symbol id="i-city" viewBox="0 0 24 24"><path d="M3 21V9l6-3v15M9 21V4l6 2v15M15 21v-9l6 2v7M2 21h20M6 12h.01M6 16h.01M12 9h.01M12 13h.01M12 17h.01"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2.2 2.2L15 10"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15 12 20 12 20z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11.5A7 7 0 0 0 5 9.5C5 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4M3 16h18v3H3zM7 12h.01M17 12h.01"/></symbol>
+<symbol id="i-paw" viewBox="0 0 24 24"><circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="19" cy="10" r="1.8"/><path d="M12 11c3 0 5 3.5 5 5.5 0 2-2 2.5-5 1.5-3 1-5 .5-5-1.5C7 14.5 9 11 12 11z"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></symbol>
+<symbol id="i-spa" viewBox="0 0 24 24"><path d="M12 20c-5 0-8-3-8-7 4 0 7 1.5 8 4 1-2.500 4-4 8-4 0 4-3 7-8 7zM12 17c-2-2-2-8 0-13 2 5 2 11 0 13z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 9c2.500 0 2.500 2 5 2s2.500-2 5-2 2.500 2 5 2 2.500-2 5-2M2 15c2.500 0 2.500 2 5 2s2.500-2 5-2 2.500 2 5 2 2.500-2 5-2"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/></symbol>
+<symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 10h.01M15 10h.01M9.500 15c1.500 1.200 3.500 1.200 5 0M12 4c1-1 3-1 3 1"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12v4M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z"/><circle cx="16.500" cy="14.500" r="1"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-4 16-4-6.500z"/><path d="m12 13.500 8-9.500"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19z"/><path d="M12 10v4.500M12 17.500h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.500 9a14 14 0 0 1 19 0M5.500 12.500a9.500 9.500 0 0 1 13 0M9 16a4.500 4.500 0 0 1 6 0M12 19.500h.01"/></symbol>
+</defs>
+</svg>
+
+<!-- TOP BAR -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="Zo Hotel, back to top">
+    <span class="logo" aria-hidden="true">Zo</span>
+    <span class="brand-name">Zo Hotel</span>
+  </a>
+  <div class="top-r">
+    <div class="ref" aria-label="Booking reference MRS-48213"><span>Booking</span><b>MRS-48213</b></div>
+    <button class="btn btn-gold btn-sm" data-act="assist" aria-expanded="false" aria-controls="assist" id="assistBtn">
+      <svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span class="long">Ask Zo assistant</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<div class="hero" id="top" aria-roledescription="carousel" aria-label="Ways we can help with your stay">
+  <div class="hero-bgs" aria-hidden="true">
+    <div class="hero-bg ph on"><img alt="" src="img/photo-1566073771259-6a8506099945.jpg" onerror="this.remove()"></div>
+    <div class="hero-bg ph"><img alt="" src="img/photo-1578683010236-d716f9a3f461.jpg" onerror="this.remove()"></div>
+    <div class="hero-bg ph"><img alt="" src="img/photo-1445019980597-93fa8acb246c.jpg" onerror="this.remove()"></div>
+    <div class="hero-bg ph"><img alt="" src="img/photo-1540541338287-41700207dee6.jpg" onerror="this.remove()"></div>
+    <div class="hero-bg ph"><img alt="" src="img/photo-1506929562872-bb421503ef21.jpg" onerror="this.remove()"></div>
+  </div>
+
+  <div class="slides" aria-live="off">
+    <article class="slide on" role="group" aria-roledescription="slide" aria-label="1 of 5">
+      <div>
+        <p class="eyebrow">Your stay is confirmed</p>
+        <h1>Your plans, <em>our flexibility.</em></h1>
+        <p class="sub">Change your dates free of charge until <span data-b="freeUntil"></span>.</p>
+        <a class="btn btn-gold" href="#reservation">View my reservation</a>
+      </div>
+      <aside class="wcard"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></div>
+        <span class="eyebrow">Plans changed?</span>
+        <h2 class="q">Move your stay, no fee.</h2>
+        <p>Pick new dates any time before <span data-b="freeUntil"></span>. We'll keep your room, rate and extras.</p>
+        <button class="btn btn-teal" data-act="dates">Change my dates</button></aside>
+    </article>
+    <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
+      <div>
+        <p class="eyebrow">Your room</p>
+        <h1>Make the room <em>yours.</em></h1>
+        <p class="sub">A higher floor, a quieter corner, an upgrade, just say the word.</p>
+        <a class="btn btn-gold" href="#trust">See the hotel</a>
+      </div>
+      <aside class="wcard"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg></div>
+        <span class="eyebrow">Worried about the room?</span>
+        <h2 class="q">Upgrade or request.</h2>
+        <p>Ask for a sea-view upgrade, a quiet room or something special. We'll do our best, and tell you honestly.</p>
+        <button class="btn btn-teal" data-act="worry" data-arg="room">Request a change</button></aside>
+    </article>
+    <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
+      <div>
+        <p class="eyebrow">Arrival</p>
+        <h1>Late is <em>lovely.</em></h1>
+        <p class="sub">Our night team checks you in at any hour, 24 hours a day.</p>
+        <a class="btn btn-gold" href="#before">Before you arrive</a>
+      </div>
+      <aside class="wcard"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></div>
+        <span class="eyebrow">Arriving late?</span>
+        <h2 class="q">24-hour check-in.</h2>
+        <p>Tell us roughly when you'll land and we'll have your key, a light supper and a warm welcome waiting.</p>
+        <button class="btn btn-teal" data-act="worry" data-arg="late">Tell us your arrival</button></aside>
+    </article>
+    <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
+      <div>
+        <p class="eyebrow">Family</p>
+        <h1>Room for <em>everyone.</em></h1>
+        <p class="sub">Extra beds, cots and little extras for little guests.</p>
+        <a class="btn btn-gold" href="#day">A day at Zo Hotel</a>
+      </div>
+      <aside class="wcard"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-baby"/></svg></div>
+        <span class="eyebrow">Travelling with family?</span>
+        <h2 class="q">Kids stay happy.</h2>
+        <p>Add an extra bed, a cot, a high chair or a kids' welcome pack to your room, free of worry.</p>
+        <button class="btn btn-teal" data-act="worry" data-arg="family">Add family extras</button></aside>
+    </article>
+    <article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
+      <div>
+        <p class="eyebrow">Your budget</p>
+        <h1>Make it <em>fit.</em></h1>
+        <p class="sub">Every extra is optional. Add or remove them whenever you like.</p>
+        <a class="btn btn-gold" href="#reservation">See the price</a>
+      </div>
+      <aside class="wcard"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg></div>
+        <span class="eyebrow">Budget?</span>
+        <h2 class="q">You're in control.</h2>
+        <p>Breakfast, transfer, spa, late checkout: add what you love, drop what you don't. Your total updates live.</p>
+        <button class="btn btn-teal" data-act="extras">Adjust my extras</button></aside>
+    </article>
+  </div>
+
+  <div class="hero-ctrl">
+    <button class="arrow" data-act="prev" aria-label="Previous slide"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button>
+    <button class="arrow" data-act="next" aria-label="Next slide"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
+    <button class="arrow" data-act="toggleplay" id="playBtn" aria-label="Pause slideshow"><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></button>
+    <div class="dots" id="dots" role="group" aria-label="Choose a slide"></div>
+    <div class="counter" id="counter" aria-hidden="true">1 / 5</div>
+  </div>
+
+  <div class="hero-foot">
+    <div class="rv-mini"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>“Woke up to the sea. We never wanted to leave.”</p><small>Camille, France</small></div>
+    <div class="rv-mini"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>“Our change of plans was handled in minutes.”</p><small>Daniel, Germany</small></div>
+    <div class="rv-mini"><span class="stars" aria-label="4 out of 5 stars">★★★★☆</span><p>“Kind staff, a spectacular terrace at sunset.”</p><small>Priya, UK</small></div>
+    <button class="btn cancel-hero" id="cancelHero" data-act="cancel">Cancel booking</button>
+  </div>
+</div>
+
+<!-- AT A GLANCE -->
+<section class="glance" aria-label="At a glance">
+  <div class="wrap">
+    <div class="glance-in rv">
+      <div class="gl"><small>Check-in</small><b data-b="inShort"></b></div>
+      <div class="gl"><small>Check-out</small><b data-b="outShort"></b></div>
+      <div class="gl"><small>Room</small><b>Sea-View Suite</b></div>
+      <div class="gl"><small>Guests</small><b>2 adults</b></div>
+      <a class="btn btn-gold" href="#reservation">View reservation</a>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation" aria-labelledby="resH">
+  <div class="wrap">
+    <p class="eyebrow rv">Your reservation</p>
+    <h2 class="h2 rv" id="resH">Everything about your stay.</h2>
+    <div class="res rv">
+      <div class="res-head">
+        <span class="badge" data-status>Confirmed</span>
+        <span class="refno">Booking reference <b>MRS-48213</b></span>
+      </div>
+      <div class="dates">
+        <div class="dt"><small>Check-in · from 15:00</small><div class="d" data-b="inLong"></div><div class="w" data-b="inDay"></div></div>
+        <div class="nights"><span><b data-b="nights"></b> nights</span></div>
+        <div class="dt r"><small>Check-out · until 12:00</small><div class="d" data-b="outLong"></div><div class="w" data-b="outDay"></div></div>
+      </div>
+      <div class="facts">
+        <div class="fact"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span><div><small>Room type</small><b>Sea-View Suite</b></div></div>
+        <div class="fact"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><div><small>Guests</small><b>2 adults</b></div></div>
+        <div class="fact"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg></span><div><small>Bed</small><b>1 king bed</b></div></div>
+      </div>
+      <div class="panels">
+        <div class="panel"><h3>Guest details</h3>
+          <dl><dt>Name</dt><dd>Sofia Almeida</dd><dt>Email</dt><dd>sofia@example.com</dd><dt>Phone</dt><dd>+351 910 000 000</dd><dt>Requests</dt><dd>Quiet room</dd></dl></div>
+        <div class="panel"><h3>Payment</h3>
+          <dl><dt>Method</dt><dd>Visa •••• 4821</dd><dt>Status</dt><dd>Paid in full</dd><dt>Paid on</dt><dd>2 Dec 2026</dd><dt>Invoice</dt><dd>On check-out</dd></dl></div>
+        <div class="panel"><h3>Price breakdown</h3>
+          <table class="price" id="priceTbl"></table></div>
+      </div>
+      <div class="res-actions">
+        <button class="btn btn-teal" data-act="dates">Change dates</button>
+        <button class="btn btn-line" data-act="extras">Add or remove extras</button>
+        <button class="btn btn-slate" data-act="cancel">Cancel booking</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POLICY -->
+<section class="policy" id="policy" aria-labelledby="polH">
+  <div class="wrap">
+    <p class="eyebrow rv">Cancellation policy</p>
+    <h2 class="h2 rv" id="polH">Clear, fair and simple.</h2>
+    <p class="lead rv">Plans change. Here is exactly what happens to your payment, and when.</p>
+    <div class="steps3">
+      <div class="pol rv" style="--c:var(--green)" id="pol1"><div class="n">1</div><h3>Free cancellation</h3><div class="when">Until <span data-b="freeUntil"></span></div><p>Full refund of everything you paid. No questions, no fees.</p></div>
+      <div class="pol rv" style="--c:var(--amber);--d:.1s" id="pol2"><div class="n">2</div><h3>Partial refund</h3><div class="when">Until <span data-b="partialUntil"></span></div><p>50% of your total is refunded. The first night is kept by the hotel.</p></div>
+      <div class="pol rv" style="--c:var(--red);--d:.2s" id="pol3"><div class="n">3</div><h3>No refund</h3><div class="when">After <span data-b="partialUntil"></span></div><p>Cancellations or no-shows from this point are non-refundable.</p></div>
+    </div>
+    <p class="note rv"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>Refunds go back to the original card within 5–7 business days. Prefer to change rather than cancel? Moving your dates is free until <span data-b="freeUntil"></span>.</span></p>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust" aria-labelledby="trH">
+  <div class="wrap">
+    <div class="trust-head">
+      <div><p class="eyebrow rv">Why guests trust us</p><h2 class="h2 rv" id="trH">Loved by those<br>who stayed.</h2></div>
+      <div class="score rv" aria-label="Rated 4.7 out of 5 from 1,284 reviews"><b>4.7</b><span class="stars">★</span><span>from 1,284 reviews</span></div>
+    </div>
+    <div class="gallery">
+      <figure class="ph g1 rv"><img loading="lazy" alt="Infinity pool at sunrise" src="img/photo-1571896349842-33c89424de2d.jpg" onerror="this.remove()"><figcaption>The pool</figcaption></figure>
+      <figure class="ph g2 rv" style="--d:.08s"><img loading="lazy" alt="Bright suite with king bed" src="img/photo-1582719478250-c89cae4dc85b.jpg" onerror="this.remove()"><figcaption>The suite</figcaption></figure>
+      <figure class="ph g3 rv" style="--d:.16s"><img loading="lazy" alt="Sunset over the ocean" src="img/photo-1507525428034-b723cf961d3e.jpg" onerror="this.remove()"><figcaption>Sunset</figcaption></figure>
+      <figure class="ph g4 rv" style="--d:.1s"><img loading="lazy" alt="View of the coast" src="img/photo-1519046904884-53103b34b206.jpg" onerror="this.remove()"><figcaption>The view</figcaption></figure>
+      <figure class="ph g5 rv" style="--d:.18s"><img loading="lazy" alt="Terrace with dining tables" src="img/photo-1414235077428-338989a2e8c0.jpg" onerror="this.remove()"><figcaption>The terrace</figcaption></figure>
+    </div>
+    <div class="promises">
+      <div class="prom rv"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Honest pricing</h3><p>The price you see is the price you pay. No hidden fees.</p></div>
+      <div class="prom rv" style="--d:.08s"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></div><h3>Flexible plans</h3><p>Change your dates free until a week before arrival.</p></div>
+      <div class="prom rv" style="--d:.16s"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></div><h3>Warm welcome</h3><p>A team that remembers your name, and your preferences.</p></div>
+      <div class="prom rv" style="--d:.24s"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></div><h3>Always on</h3><p>Reception and concierge, 24 hours a day.</p></div>
+    </div>
+    <div class="revs">
+      <div class="rcard rv"><span class="stars" aria-label="5 stars">★★★★★</span><p>“The calmest hotel I've ever stayed in. The suite faced the sea and breakfast was a daily highlight.”</p><small>Marta L. · Stayed Aug 2026</small></div>
+      <div class="rcard rv" style="--d:.1s"><span class="stars" aria-label="5 stars">★★★★★</span><p>“We had to move our dates last minute. One message and it was sorted, with a smile.”</p><small>Daniel K. · Stayed Oct 2026</small></div>
+      <div class="rcard rv" style="--d:.2s"><span class="stars" aria-label="4 stars">★★★★☆</span><p>“Sunset on the terrace with a glass of local wine. Pure magic. Book the spa.”</p><small>Priya S. · Stayed Sep 2026</small></div>
+    </div>
+    <div class="help rv">
+      <div><h3>Need help? Our team is here 24/7.</h3><p>Questions about your booking, your stay or a change of plans.</p></div>
+      <div class="btns"><a class="btn btn-gold" href="tel:+351210000000"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call us</a><a class="btn btn-glass" href="mailto:stay@zohotel.example"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email us</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW -->
+<section class="view" aria-labelledby="vwH">
+  <div class="wrap">
+    <h2 class="sr" id="vwH">The view</h2>
+    <div class="pano ph rv"><img loading="lazy" alt="Panoramic view over the bay at golden hour" src="img/photo-1499793983690-e29da59ef1c2.jpg" onerror="this.remove()"><div class="pin">Your suite's view</div></div>
+  </div>
+  <div class="vcard rv">
+    <div><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg><h3>West-facing</h3><p>Golden sunsets over the bay from your private balcony.</p></div>
+    <div><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg><h3>40 m to the sea</h3><p>Step from the garden straight onto a quiet sandy cove.</p></div>
+    <div><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><h3>Dark skies</h3><p>Little light pollution, so the stars are yours at night.</p></div>
+  </div>
+</section>
+
+<!-- DAY -->
+<section class="day" id="day" aria-labelledby="dayH">
+  <div class="wrap">
+    <p class="eyebrow rv">A day at Zo Hotel</p>
+    <h2 class="h2 rv" id="dayH">Slow mornings, golden evenings.</h2>
+    <div class="days">
+      <article class="dayc ph rv"><img loading="lazy" alt="" src="img/photo-1544161515-4ab6ce6db874.jpg" onerror="this.remove()"><span class="tm">Morning</span><h3>Breakfast &amp; light</h3><p>Fresh pastries, fruit and eggs your way on the sunlit terrace.</p></article>
+      <article class="dayc ph rv" style="--d:.1s"><img loading="lazy" alt="" src="img/photo-1540541338287-41700207dee6.jpg" onerror="this.remove()"><span class="tm">Afternoon</span><h3>Pool &amp; spa</h3><p>Swim, unwind and book a massage with a view of the sea.</p></article>
+      <article class="dayc ph rv" style="--d:.2s"><img loading="lazy" alt="" src="img/photo-1470337458703-46ad1756a187.jpg" onerror="this.remove()"><span class="tm">Evening</span><h3>Sunset &amp; supper</h3><p>Cocktails at golden hour, then dinner under the stars.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE -->
+<section id="before" aria-labelledby="bfH">
+  <div class="wrap before-g">
+    <div class="ph rv"><img loading="lazy" alt="Hotel entrance at dusk" src="img/photo-1551882547-ff40c63fe5fa.jpg" onerror="this.remove()"></div>
+    <div>
+      <p class="eyebrow rv">Before you arrive</p>
+      <h2 class="h2 rv" id="bfH">Four small steps.</h2>
+      <ol class="ol">
+        <li class="rv"><span class="num">1</span><div><h3>Online check-in</h3><p>Two minutes, one week before. Skip the desk and go straight to the pool.</p></div></li>
+        <li class="rv" style="--d:.08s"><span class="num">2</span><div><h3>Book your transfer</h3><p>A driver with your name on a sign, or a taxi voucher, whichever you prefer.</p></div></li>
+        <li class="rv" style="--d:.16s"><span class="num">3</span><div><h3>Arrive &amp; relax</h3><p>A cool towel, a welcome drink and your key, ready at any hour.</p></div></li>
+        <li class="rv" style="--d:.24s"><span class="num">4</span><div><h3>Enjoy your stay</h3><p>Anything you need, just ask. Our assistant and team are always close.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- GETTING -->
+<section class="getting" aria-labelledby="gtH">
+  <div class="wrap get-g">
+    <div>
+      <p class="eyebrow rv">Getting here</p>
+      <h2 class="h2 rv" id="gtH">Easy to find.</h2>
+      <address class="addr rv" style="font-style:normal">Zo Hotel<br>Rua das Marés 18<br>2750-001 Cascais, Portugal</address>
+      <div class="trav">
+        <div class="rv"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg></span>Airport<b>30 min</b></div>
+        <div class="rv" style="--d:.08s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-train"/></svg></span>Train station<b>8 min</b></div>
+        <div class="rv" style="--d:.16s"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-city"/></svg></span>City centre<b>35 min</b></div>
+      </div>
+    </div>
+    <div class="map rv" role="img" aria-label="Aerial map: Zo Hotel on the beachfront, with Green Park, the mall and the Atlantic Ocean nearby">
+      <img src="hotel-map.webp?v=2" alt="" loading="lazy" width="1405" height="1119">
+      <button class="pin-hit" id="pinBtn" aria-label="Show Zo Hotel details" aria-expanded="false" aria-controls="pinPop"></button>
+      <div class="pin-pop" id="pinPop" role="dialog" aria-label="Zo Hotel">
+        <button class="pp-x" id="pinX" aria-label="Close">×</button>
+        <img src="img/photo-1520250497591-112f2f40a3f4.jpg" alt="">
+        <h3>Zo Hotel</h3><p>Rua das Marés 18, 2750-001 Cascais · 5 min walk to the beach</p>
+        <div class="pp-row"><a class="pp-a" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua%20das%20Mar%C3%A9s%2018%20Cascais">Directions</a><a class="pp-b" href="tel:+351210000000">Call</a></div>
+      </div>
+      <script>(function(){var b=document.getElementById('pinBtn'),p=document.getElementById('pinPop');function t(o){p.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}b.addEventListener('click',function(e){e.stopPropagation();t(!p.classList.contains('open'))});document.getElementById('pinX').addEventListener('click',function(){t(false);b.focus()});document.addEventListener('click',function(e){if(!p.contains(e.target))t(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')t(false)});setTimeout(function(){t(true)},1600)})();</script>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" aria-labelledby="fqH">
+  <div class="wrap">
+    <p class="eyebrow rv" style="text-align:center">Good to know</p>
+    <h2 class="h2 rv" id="fqH" style="text-align:center">Frequently asked.</h2>
+    <div class="faq-l">
+      <details class="rv"><summary>What time are check-in and check-out?</summary><p>Check-in from 15:00 and check-out until 12:00. Reception is open 24 hours, so late arrivals are always welcome. Early arrival or late checkout can be added as an extra.</p></details>
+      <details class="rv"><summary>Is there parking?</summary><p>Yes, a private garage with 24-hour access is available for ₹500 per night. Please let us know if you are bringing a car.</p></details>
+      <details class="rv"><summary>Are pets allowed?</summary><p>Small, well-behaved dogs are welcome in garden-level rooms for a one-time fee of ₹2,000. Please tell us in advance so we can prepare a bed and bowls.</p></details>
+      <details class="rv"><summary>Is breakfast included?</summary><p>Breakfast is an optional extra at ₹900 per person per day. You can add or remove it from your reservation until the day before arrival.</p></details>
+      <details class="rv"><summary>Can I change my booking?</summary><p>Yes. Dates can be changed free of charge until <span data-b="freeUntil"></span>, subject to availability. After that, our team will help you where they can.</p></details>
+      <details class="rv"><summary>How and when will I be refunded?</summary><p>Refunds follow the cancellation policy above and return to your original card within 5–7 business days of cancelling.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="brand" href="#top" aria-label="Back to top"><span class="logo" aria-hidden="true">Zo</span><span class="brand-name">Zo Hotel</span></a>
+        <p style="opacity:.7;margin-top:12px;max-width:34ch">A calm seaside hotel on the Portuguese coast.</p></div>
+      <address>
+        <a href="tel:+351210000000"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+351 21 000 0000</a>
+        <a href="mailto:stay@zohotel.example"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>stay@zohotel.example</a>
+        <span><svg class="i" aria-hidden="true" style="vertical-align:-4px"><use href="#i-pin"/></svg> Rua das Marés 18, 2750-001 Cascais</span>
+      </address>
+    </div>
+    <p class="legal">This page contains personal booking details and is private. © 2026 Zo Hotel. Demo content and placeholder photos.</p>
+  </div>
+</footer>
+
+<!-- ASSISTANT -->
+<aside class="assist" id="assist" role="dialog" aria-label="Zo assistant" aria-modal="false">
+  <div class="a-head"><span class="logo" aria-hidden="true">Zo</span><div><b>Zo assistant</b><small>Typically replies instantly</small></div>
+    <button class="x" data-act="assist" aria-label="Close assistant"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="chat" id="chat" role="log" aria-live="polite"></div>
+  <div class="chips" id="chips" role="group" aria-label="Quick topics">
+    <button data-topic="extras">Extras</button><button data-topic="hotel">The hotel</button><button data-topic="reviews">Guest reviews</button><button data-topic="requests">Room requests</button><button data-topic="questions">Questions</button>
+  </div>
+  <form class="a-form" id="aForm"><label class="sr" for="aIn">Message</label><input id="aIn" autocomplete="off" placeholder="Ask about your stay…"><button type="submit" aria-label="Send message"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></button></form>
+  <p class="a-note">AI assistant. Our team confirms any change to your booking. <a href="mailto:stay@zohotel.example">Email us</a></p>
+</aside>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" aria-hidden="true"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT" tabindex="-1"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ico = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const eur = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const DAY = 864e5;
+
+/* ---------- state ---------- */
+const S = {
+  checkIn: new Date(2027, 2, 12), checkOut: new Date(2027, 2, 16),
+  rate: 22000, taxPct: .12, cancelled: false, refund: 0,
+  extras: { transfer: 1 }
+};
+const EXTRAS = [
+  { id: 'breakfast', name: 'Breakfast', unit: 'per person / day', price: 900, max: 8, icon: 'cup' },
+  { id: 'transfer', name: 'Airport transfer', unit: 'per trip', price: 2500, max: 2, icon: 'car' },
+  { id: 'late', name: 'Late checkout (until 16:00)', unit: 'per stay', price: 2500, max: 1, icon: 'clock' },
+  { id: 'spa', name: 'Spa treatment (60 min)', unit: 'per person', price: 6000, max: 2, icon: 'spa' }
+];
+// demo helper: add ?today=2027-03-08 to the URL to preview other cancellation tiers
+const todayParam = new URLSearchParams(location.search).get('today');
+const today = () => todayParam ? new Date(todayParam + 'T12:00:00') : new Date();
+
+const nights = () => Math.round((S.checkOut - S.checkIn) / DAY);
+const roomTotal = () => S.rate * nights();
+const taxes = () => Math.round(roomTotal() * S.taxPct);
+const extrasTotal = () => EXTRAS.reduce((s, e) => s + (S.extras[e.id] || 0) * e.price * (e.id === 'breakfast' ? 1 : 1) * (e.id === 'breakfast' ? nights() : 1), 0);
+const total = () => roomTotal() + taxes() + extrasTotal();
+const freeUntil = () => new Date(S.checkIn - 7 * DAY);
+const partialUntil = () => new Date(S.checkIn - 2 * DAY);
+function tier() {
+  const t = today();
+  t.setHours(0, 0, 0, 0);
+  if (t <= freeUntil()) return { n: 1, pct: 1, label: 'Free cancellation' };
+  if (t <= partialUntil()) return { n: 2, pct: .5, label: 'Partial refund (50%)' };
+  return { n: 3, pct: 0, label: 'No refund' };
+}
+const refundAmt = () => Math.round(total() * tier().pct);
+const F = {
+  short: d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
+  long: d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+  day: d => d.toLocaleDateString('en-GB', { weekday: 'long' }),
+  iso: d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+};
+
+function render() {
+  const m = {
+    freeUntil: F.long(freeUntil()), partialUntil: F.long(partialUntil()),
+    inShort: F.short(S.checkIn) + ' · 15:00', outShort: F.short(S.checkOut) + ' · 12:00',
+    inLong: F.long(S.checkIn), outLong: F.long(S.checkOut), inDay: F.day(S.checkIn), outDay: F.day(S.checkOut), nights: nights()
+  };
+  $$('[data-b]').forEach(el => el.textContent = m[el.dataset.b]);
+  const rows = [`<tr><td>Room · ${eur(S.rate)} × ${nights()} nights</td><td>${eur(roomTotal())}</td></tr>`,
+    `<tr><td>Taxes &amp; fees (12% GST)</td><td>${eur(taxes())}</td></tr>`];
+  EXTRAS.forEach(e => { const q = S.extras[e.id]; if (q) rows.push(`<tr><td class="mut">${e.name} × ${q}${e.id === 'breakfast' ? ' × ' + nights() + 'd' : ''}</td><td>${eur(q * e.price * (e.id === 'breakfast' ? nights() : 1))}</td></tr>`); });
+  if (!EXTRAS.some(e => S.extras[e.id])) rows.push(`<tr><td class="mut">Extras</td><td>₹0</td></tr>`);
+  rows.push(`<tr class="tot"><td>Total</td><td>${eur(total())}</td></tr>`);
+  $('#priceTbl').innerHTML = rows.join('');
+  const t = tier();
+  $$('.pol').forEach((el, i) => el.classList.toggle('now', !S.cancelled && i + 1 === t.n));
+  $$('[data-status]').forEach(el => { el.textContent = S.cancelled ? 'Cancelled' : 'Confirmed'; el.classList.toggle('cancelled', S.cancelled); });
+  const ch = $('#cancelHero');
+  if (S.cancelled) { ch.textContent = 'Booking cancelled'; ch.disabled = true; $$('[data-act="cancel"]').forEach(b => { if (b !== ch) { b.disabled = true; b.textContent = 'Booking cancelled'; } }); }
+}
+
+/* ---------- reveal + topbar ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+$$('.rv').forEach(el => io.observe(el));
+const bar = $('#topbar');
+const onScroll = () => bar.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* ---------- carousel ---------- */
+const slides = $$('.slide'), bgs = $$('.hero-bg'), hero = $('.hero');
+const DUR = 6500; let cur = 0, timer = null, playing = !reduce, hoverPause = false;
+hero.style.setProperty('--dur', DUR + 'ms');
+if (reduce) hero.classList.add('static');
+$('#dots').innerHTML = slides.map((_, i) => `<button class="dot" data-act="go" data-arg="${i}" aria-label="Go to slide ${i + 1}"><i></i></button>`).join('');
+function go(i) {
+  cur = (i + slides.length) % slides.length;
+  slides.forEach((s, k) => { s.classList.toggle('on', k === cur); s.setAttribute('aria-hidden', k !== cur); s.inert = k !== cur; });
+  bgs.forEach((b, k) => b.classList.toggle('on', k === cur));
+  $$('.dot').forEach((d, k) => {
+    d.setAttribute('aria-current', k === cur);
+    const bar = d.firstChild; bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+  });
+  $('#counter').textContent = `${cur + 1} / ${slides.length}`;
+  schedule();
+}
+function schedule() { clearTimeout(timer); if (playing && !hoverPause) timer = setTimeout(() => go(cur + 1), DUR); }
+function setPlay(p) {
+  playing = p; hero.classList.toggle('static', !p && reduce); hero.classList.toggle('paused', !p);
+  $('#playBtn').setAttribute('aria-label', p ? 'Pause slideshow' : 'Play slideshow');
+  $('#playBtn').innerHTML = ico(p ? 'pause' : 'play'); schedule();
+}
+hero.addEventListener('mouseenter', () => { hoverPause = true; hero.classList.add('paused'); clearTimeout(timer); });
+hero.addEventListener('mouseleave', () => { hoverPause = false; if (playing) { hero.classList.remove('paused'); go(cur); } });
+hero.addEventListener('focusin', () => { hoverPause = true; hero.classList.add('paused'); clearTimeout(timer); });
+hero.addEventListener('focusout', () => { hoverPause = false; if (playing) { hero.classList.remove('paused'); schedule(); } });
+if (reduce) $('#playBtn').innerHTML = ico('play');
+document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : schedule());
+go(0);
+
+/* ---------- modal system ---------- */
+const overlay = $('#overlay'), sheet = $('#sheet');
+let lastFocus = null, onClose = null;
+function modal(html, pct, opts = {}) {
+  if (!overlay.classList.contains('open')) { lastFocus = document.activeElement; }
+  sheet.innerHTML = `<div class="prog" ${pct == null ? 'hidden' : ''} role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct || 0}" aria-label="Progress"><i style="width:${pct || 0}%"></i></div>
+    <button class="sx" data-act="close" aria-label="Close dialog">${ico('x')}</button><div class="sb">${html}</div>`;
+  onClose = opts.onClose || null;
+  overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  sheet.scrollTop = 0; requestAnimationFrame(() => { ($('h2', sheet) || sheet).setAttribute('tabindex', '-1'); ($('h2', sheet) || sheet).focus({ preventScroll: true }); });
+  const h = $('h2', sheet); if (h) h.id = 'sheetT';
+}
+function closeModal() {
+  if (!overlay.classList.contains('open')) return;
+  overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+  if (onClose) onClose(); onClose = null;
+  lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });
+}
+overlay.addEventListener('mousedown', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (overlay.classList.contains('open')) closeModal(); else if (assist.classList.contains('open')) toggleAssist(false); }
+  if (e.key === 'Tab' && overlay.classList.contains('open')) {
+    const f = $$('button,a[href],input,textarea,select,[tabindex="0"]', sheet).filter(x => !x.disabled && x.offsetParent !== null);
+    if (!f.length) return; const a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === a || document.activeElement === sheet || document.activeElement.tagName === 'H2')) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  }
+});
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3800); }
+
+/* ---------- popups ---------- */
+const bk = fn => fn ? `<button class="back" data-act="back">${ico('left')} Back</button>` : '';
+let backFn = null;
+
+function datesModal(back) {
+  backFn = back || null;
+  const min = F.iso(new Date(Math.max(today(), new Date()) )), n = nights();
+  modal(`${bk(back)}<p class="eyebrow">Change dates</p><h2>When would you like to come?</h2>
+    <p>Free until <b>${F.long(freeUntil())}</b>, subject to availability. Your room, extras and rate stay the same.</p>
+    <div style="margin-top:20px"><label class="lbl" for="dIn">New check-in</label><input type="date" id="dIn" value="${F.iso(S.checkIn)}" min="${min}">
+    <label class="lbl" for="dOut">New check-out</label><input type="date" id="dOut" value="${F.iso(S.checkOut)}" min="${min}">
+    <p id="dMsg" role="status" style="font-size:.9rem"></p></div>
+    <div class="row2"><button class="btn btn-gold" data-act="datesSave">Request new dates</button><button class="btn btn-line" data-act="close">Keep current dates</button></div>
+    ${S.cancelled ? '' : `<button class="linkbtn carry" data-act="cancel">I still need to cancel my booking</button>`}`);
+}
+function extrasModal(back) {
+  backFn = back || null;
+  const rows = EXTRAS.map(e => { const q = S.extras[e.id] || 0; return `<div class="xl"><span style="color:var(--gold)">${ico(e.icon)}</span><div class="t"><b>${e.name}</b><small>${eur(e.price)} ${e.unit}</small></div>
+    <div class="step"><button data-act="xm" data-arg="${e.id}" aria-label="Remove one ${e.name}" ${q <= 0 ? 'disabled' : ''}>−</button><output aria-live="polite">${q}</output><button data-act="xp" data-arg="${e.id}" aria-label="Add one ${e.name}" ${q >= e.max ? 'disabled' : ''}>+</button></div></div>`; }).join('');
+  modal(`${bk(back)}<p class="eyebrow">Extras</p><h2>Make it yours.</h2><p>Add or remove extras any time. Your total updates as you go.</p>
+    <div style="margin-top:14px">${rows}</div>
+    <div class="tot"><span>New total</span><b>${eur(total())}</b></div>
+    <p style="font-size:.85rem;margin-top:4px">Includes room, taxes &amp; extras for ${nights()} nights.</p>
+    <div class="row2"><button class="btn btn-gold" data-act="extrasDone">Save extras</button>${S.cancelled ? '' : `<button class="btn btn-line" data-act="cancel">Cancel booking instead</button>`}</div>`);
+  const h = sheet; // keep focus on stepper after re-render handled in action
+}
+const WORRY = {
+  room: { t: 'Request a change', h: 'Tell us what would make it perfect.', p: 'Tick anything you like. We confirm what we can, and tell you honestly if we can’t.', opts: ['Upgrade to a bigger suite', 'Higher floor', 'Quiet room, away from the lift', 'Extra pillows / hypoallergenic bedding', 'Celebrating something special'], ph: 'Anything else? (optional)', done: 'Thanks! Our team will confirm your request shortly.' },
+  late: { t: 'Late arrival', h: 'Tell us when you’ll arrive.', p: 'Reception is open 24/7. We’ll leave a light supper and your key ready.', select: ['Before 18:00', '18:00 – 21:00', '21:00 – midnight', 'After midnight'], opts: ['Light supper on arrival'], ph: 'Flight number (optional)', done: 'Noted. We’ll be ready for you, whatever the hour.' },
+  family: { t: 'Family extras', h: 'Little guests, big welcome.', p: 'Free of charge unless noted. We’ll prepare everything before you arrive.', opts: ['Baby cot', 'Extra bed (₹2,500 / night)', 'High chair at breakfast', 'Kids’ welcome pack', 'Bath toys & baby bath'], ph: 'Ages of children (optional)', done: 'Wonderful. Your family extras are noted.' }
+};
+function worryModal(k, back) {
+  if (k === 'dates') return datesModal(back);
+  if (k === 'budget') return extrasModal(back);
+  const w = WORRY[k]; backFn = back || null;
+  modal(`${bk(back)}<p class="eyebrow">${w.t}</p><h2>${w.h}</h2><p>${w.p}</p>
+    <div style="margin-top:16px">${w.select ? `<label class="lbl" for="wSel">Expected arrival</label><select id="wSel">${w.select.map(o => `<option>${o}</option>`).join('')}</select>` : ''}
+    ${w.opts.map((o, i) => `<label class="chk"><input type="checkbox" value="${o}"> ${o}</label>`).join('')}
+    <textarea id="wTxt" rows="2" placeholder="${w.ph}" aria-label="${w.ph}"></textarea></div>
+    <div class="row2"><button class="btn btn-gold" data-act="worrySend" data-arg="${k}">Send to the team</button><button class="btn btn-line" data-act="close">Close</button></div>
+    ${S.cancelled ? '' : `<button class="linkbtn carry" data-act="cancel">I still need to cancel my booking</button>`}`);
+}
+function teamModal(back) {
+  backFn = back || null;
+  modal(`${bk(back)}<p class="eyebrow">Talk to us</p><h2>A real person, any hour.</h2><p>Tell us what’s worrying you. We’ll try our best to solve it before you decide.</p>
+    <div class="stack"><a class="btn btn-gold" href="tel:+351210000000">${ico('phone')} Call +351 21 000 0000</a><a class="btn btn-line" href="mailto:stay@zohotel.example?subject=Booking%20MRS-48213">${ico('mail')} Email the team</a>
+    <button class="btn btn-line" data-act="assistFromModal">${ico('chat')} Ask the assistant</button></div>
+    ${S.cancelled ? '' : `<button class="linkbtn carry" data-act="cancel">Continue to cancellation</button>`}`);
+}
+
+/* ---------- cancellation flow ---------- */
+let reason = null;
+const REASONS = [
+  ['dates', 'My dates changed', 'cal'], ['price', 'The price is too high', 'tag'], ['other', 'I found another place', 'pin'],
+  ['travel', 'My travel plans were cancelled', 'plane'], ['else', 'Something else', 'chat']
+];
+function offerFor(r) {
+  const fu = F.long(freeUntil());
+  switch (r) {
+    case 'dates': return `<h3>Move your stay instead</h3><p>Change to any dates you like, free until ${fu}. You keep your room, your rate and your extras.</p><div class="acts"><button class="btn" data-act="dates2">Change my dates</button></div>`;
+    case 'price': return `<h3>Let’s make it fit your budget</h3><p>Remove breakfast, the transfer or any extra and your total drops instantly. Our team can also look at a better rate.</p><div class="acts"><button class="btn" data-act="extras2">Adjust my extras</button><button class="btn alt" data-act="team2">Ask for a better rate</button></div>`;
+    case 'other': return `<h3>Tell us what they offered</h3><p>If something made them more appealing, whether price, location or room, our team would love the chance to match it.</p><div class="acts"><button class="btn" data-act="team2">Talk to the team</button></div>`;
+    case 'travel': return `<h3>Postpone, don’t lose it</h3><p>Move your booking to a later date, free until ${fu}. When travel is possible again, your room is waiting.</p><div class="acts"><button class="btn" data-act="dates2">Pick later dates</button><button class="btn alt" data-act="team2">Talk to the team</button></div>`;
+    default: return `<h3>Tell us more</h3><p>Anything we could fix? A note helps our team help you.</p><textarea id="rsn" rows="3" aria-label="Your message" placeholder="Write your message here…"></textarea><div class="acts"><button class="btn" data-act="sendMsg">Send to the team</button></div>`;
+  }
+}
+const cancelStep1 = () => {
+  reason = null; backFn = null;
+  modal(`<p class="eyebrow">Booking ${'MRS-48213'}</p><h2>Before you go…</h2>
+    <p>We’d hate to lose you, and your stay is something special. If something is worrying you, we may be able to fix it, often in a minute. If you’ve made up your mind, that’s fine too.</p>
+    <div class="row2"><button class="btn btn-gold" data-act="options">See my options</button><button class="btn btn-line" data-act="toConfirm">Continue to cancellation</button></div>
+    <p style="font-size:.85rem;margin-top:18px;text-align:center">Your refund if you cancel today: <b>${eur(refundAmt())}</b> (${tier().label.toLowerCase()}).</p>`, 25);
+};
+function cancelStep2() {
+  backFn = cancelStep1;
+  modal(`${bk(1)}<p class="eyebrow">Step 2 of 4</p><h2>What’s changed?</h2><p>Pick the closest reason. We’ll show what we can do.</p>
+    <div class="stack" id="rs">${REASONS.map(r => `<button class="opt" data-act="reason" data-arg="${r[0]}" aria-pressed="${reason === r[0]}">${ico(r[2])}<span>${r[1]}</span></button>`).join('')}</div>
+    <div id="offer" aria-live="polite">${reason ? `<div class="offer">${offerFor(reason)}</div>` : ''}</div>
+    <button class="btn btn-line carry" style="width:100%;margin-top:20px;color:var(--m-fg)" data-act="toConfirm">Continue to cancellation</button>`, 50);
+}
+function cancelConfirm() {
+  backFn = cancelStep2; const t = tier();
+  modal(`${bk(1)}<p class="eyebrow">Step 3 of 4</p><h2>Confirm cancellation</h2>
+    <div class="warn">${ico('warn')}<div><b>This can’t be undone.</b> Your room will be released and may not be available again.</div></div>
+    <div class="sum"><div><span>Total paid</span><span>${eur(total())}</span></div><div><span>Policy that applies</span><span>${t.label}</span></div><div><span>Refund method</span><span>Visa •••• 4821</span></div><div class="big"><span>You’ll be refunded</span><b>${eur(refundAmt())}</b></div></div>
+    ${t.n < 3 && t.n > 1 ? `<p style="font-size:.88rem;margin-top:10px">Free cancellation ended on ${F.long(freeUntil())}.</p>` : t.n === 3 ? `<p style="font-size:.88rem;margin-top:10px">Free cancellation ended, so this booking is non-refundable.</p>` : ''}
+    <div class="row2"><button class="btn btn-red" data-act="doCancel">Cancel my booking</button><button class="btn btn-line" data-act="close">Keep my booking</button></div>`, 75);
+}
+function cancelDone() {
+  S.cancelled = true; S.refund = refundAmt(); render(); backFn = null;
+  modal(`<div class="done"><svg class="ck" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M30 52l14 14 27-30"/></svg>
+    <p class="eyebrow">Step 4 of 4</p><h2>Your booking is cancelled.</h2>
+    <p>Reference MRS-48213 · ${F.short(S.checkIn)} – ${F.short(S.checkOut)}</p>
+    <div class="refund">${eur(S.refund)}</div>
+    <p>${S.refund ? 'refunded to Visa •••• 4821 within 5–7 business days. A confirmation email is on its way.' : 'No refund applies under the policy. A confirmation email is on its way.'}</p>
+    <p style="margin-top:14px;font-size:.92rem">Changed your mind? Contact us and we’ll gladly look at availability.</p>
+    <div class="row2"><button class="btn btn-gold" data-act="close">Close</button><a class="btn btn-line" href="mailto:stay@zohotel.example?subject=Rebook%20MRS-48213">Rebook with us</a></div></div>`, 100);
+}
+
+/* ---------- assistant ---------- */
+const assist = $('#assist'), chat = $('#chat');
+function toggleAssist(on) {
+  on = on ?? !assist.classList.contains('open');
+  assist.classList.toggle('open', on); assist.setAttribute('aria-hidden', !on); assist.inert = !on;
+  $('#assistBtn').setAttribute('aria-expanded', on);
+  if (on) { if (!chat.children.length) greet(); setTimeout(() => $('#aIn').focus(), 300); } else $('#assistBtn').focus();
+}
+assist.inert = true;
+const A = {
+  extras: { t: 'Our most-loved extras are breakfast on the terrace, an airport transfer and a 60-minute spa treatment. You can add or remove them anytime, and your total updates live.', a: [['Manage extras', 'extras'], ['See price', 'price']] },
+  hotel: { t: 'Zo Hotel is a calm seaside hotel of 48 rooms and suites, with an infinity pool, spa, sunset terrace and a restaurant serving local seafood. Reception is open 24/7.', a: [['See the hotel', 'trust'], ['A day here', 'day']] },
+  reviews: { t: 'Guests rate us 4.7★ from 1,284 reviews. They mention the sea views, the calm and the kindness of the team most often.', a: [['Read reviews', 'trust']] },
+  requests: { t: 'You can request a quiet room, a higher floor, a bigger suite, extra beds or a cot. I’ll pass it to the team, who confirm every request.', a: [['Make a request', 'w:room'], ['Family extras', 'w:family']] },
+  questions: { t: 'Ask me about check-in (from 15:00), check-out (until 12:00), parking, pets, breakfast, changes or refunds.', a: [['Open the FAQ', 'faq']] },
+  cancel: { t: 'I’m sorry your plans may have changed. Before you decide: you can move your dates free until ' + '{FREE}' + ', or adjust extras to lower the price. If you still want to cancel, it only takes a minute.', a: [['Change my dates', 'dates'], ['Adjust extras', 'extras'], ['Cancel booking', 'cancel']] },
+  parking: { t: 'Yes! Private garage parking is ₹500 per night with 24-hour access.', a: [] },
+  pets: { t: 'Small dogs are welcome in garden-level rooms for a one-time ₹2,000 fee. Let us know in advance.', a: [['Tell the team', 'w:room']] },
+  breakfast: { t: 'Breakfast is ₹900 per person per day, served 7:00–11:00 on the terrace. You can add it any time.', a: [['Add breakfast', 'extras']] },
+  checkin: { t: 'Check-in is from 15:00 and check-out until 12:00. Arriving later is no problem, as reception is 24/7.', a: [['Tell us my arrival', 'w:late']] },
+  refund: { t: 'Free cancellation until {FREE}; 50% refund until {PART}; no refund after. Refunds go to your card within 5–7 business days.', a: [['See policy', 'policy']] },
+  pool: { t: 'The infinity pool is open 8:00–20:00, and the spa 10:00–19:00. Treatments can be added as an extra.', a: [['Add spa', 'extras']] },
+  wifi: { t: 'Fast, free Wi-Fi throughout the hotel. The password is on your key card.', a: [] },
+  transfer: { t: 'We can arrange a private transfer from the airport (30 minutes) for ₹2,500 per trip.', a: [['Add transfer', 'extras']] },
+  fallback: { t: 'I’m not sure about that one, but our team will gladly help. You can email them, or try one of the topics below.', a: [['Talk to the team', 'team']] }
+};
+const KEYS = [[/cancel|refund|money back|can.?t come|can.?t make/, 'cancel'], [/refund|policy|reimburs/, 'refund'], [/park|car\b/, 'parking'], [/pet|dog|cat/, 'pets'], [/breakfast|food|eat|restaurant/, 'breakfast'], [/check.?in|check.?out|arriv|late|early/, 'checkin'], [/pool|spa|massage/, 'pool'], [/wi-?fi|internet/, 'wifi'], [/transfer|airport|taxi|shuttle/, 'transfer'], [/extra|add.?on/, 'extras'], [/review|rating/, 'reviews'], [/room|bed|upgrade|view|quiet|request/, 'requests'], [/hotel|about|facilit/, 'hotel'], [/question|faq|help/, 'questions']];
+function say(txt, who = 'bot', acts) {
+  const m = document.createElement('div'); m.className = 'msg ' + who;
+  m.textContent = txt;
+  if (acts && acts.length) { const d = document.createElement('div'); d.className = 'acts'; acts.forEach(([l, a], i) => { const b = document.createElement('button'); b.className = 'btn' + (a === 'cancel' ? ' alt' : ''); b.textContent = l; b.dataset.act = 'chatAct'; b.dataset.arg = a; d.append(b); }); m.append(d); }
+  chat.append(m); chat.scrollTop = chat.scrollHeight; return m;
+}
+function greet() { say('Hello Sofia! 👋 I’m the Zo assistant. I can answer questions about your stay, suggest extras or help with changes. What would you like to know?'); }
+function reply(key) {
+  const a = A[key] || A.fallback;
+  const tp = document.createElement('div'); tp.className = 'msg bot typing'; tp.innerHTML = '<i></i><i></i><i></i>'; tp.setAttribute('aria-label', 'Assistant is typing'); chat.append(tp); chat.scrollTop = chat.scrollHeight;
+  setTimeout(() => { tp.remove(); say(a.t.replace('{FREE}', F.long(freeUntil())).replace('{PART}', F.long(partialUntil())), 'bot', a.a); }, reduce ? 0 : 650);
+}
+function ask(text, key) { say(text, 'me'); reply(key || (KEYS.find(k => k[0].test(text.toLowerCase())) || [0, 'fallback'])[1]); }
+$('#aForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#aIn').value.trim(); if (!v) return; $('#aIn').value = ''; ask(v); });
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-topic]'); if (b) ask(b.textContent, b.dataset.topic); });
+
+/* ---------- actions ---------- */
+const act = {
+  assist: () => toggleAssist(),
+  assistFromModal: () => { closeModal(); toggleAssist(true); },
+  prev: () => go(cur - 1), next: () => go(cur + 1), go: a => go(+a), toggleplay: () => setPlay(!playing),
+  close: closeModal, back: () => backFn && backFn(),
+  cancel: () => { if (!S.cancelled) cancelStep1(); },
+  options: cancelStep2,
+  toConfirm: cancelConfirm,
+  doCancel: cancelDone,
+  reason: (r, el) => {
+    reason = r; $$('#rs .opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.arg === r));
+    $('#offer').innerHTML = `<div class="offer">${offerFor(r)}</div>`;
+    $('#offer').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  },
+  dates: () => datesModal(), extras: () => extrasModal(), worry: k => worryModal(k),
+  dates2: () => datesModal(cancelStep2), extras2: () => extrasModal(cancelStep2), team2: () => teamModal(cancelStep2),
+  datesSave: () => {
+    const i = new Date($('#dIn').value + 'T12:00:00'), o = new Date($('#dOut').value + 'T12:00:00'), msg = $('#dMsg');
+    if (isNaN(i) || isNaN(o) || o <= i) { msg.textContent = 'Check-out must be after check-in.'; msg.style.color = '#d6554a'; return; }
+    S.checkIn = i; S.checkOut = o; render(); closeModal(); toast(`Dates updated: ${F.short(i)} – ${F.short(o)} (${nights()} nights)`);
+  },
+  xp: id => { const e = EXTRAS.find(x => x.id === id); S.extras[id] = Math.min(e.max, (S.extras[id] || 0) + 1); extrasModal(backFn); const b = $(`[data-act="xp"][data-arg="${id}"]`, sheet); (b && !b.disabled ? b : $(`[data-act="xm"][data-arg="${id}"]`, sheet)).focus(); render(); },
+  xm: id => { S.extras[id] = Math.max(0, (S.extras[id] || 0) - 1); extrasModal(backFn); const b = $(`[data-act="xm"][data-arg="${id}"]`, sheet); (b && !b.disabled ? b : $(`[data-act="xp"][data-arg="${id}"]`, sheet)).focus(); render(); },
+  extrasDone: () => { render(); closeModal(); toast('Extras saved. New total ' + eur(total())); },
+  worrySend: k => { closeModal(); toast(WORRY[k].done); },
+  sendMsg: () => { closeModal(); toast('Message sent. Our team will reply by email.'); },
+  chatAct: a => {
+    if (a === 'extras') extrasModal(); else if (a === 'dates') datesModal(); else if (a === 'cancel') cancelStep1(); else if (a === 'team') teamModal();
+    else if (a.startsWith('w:')) worryModal(a.slice(2));
+    else if (a === 'price') { toggleAssist(false); $('#reservation').scrollIntoView(); }
+    else { toggleAssist(false); const t = document.getElementById(a); t && t.scrollIntoView(); }
+  }
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  const f = act[el.dataset.act]; if (!f) return;
+  // keep keyboard focus on the modal-opening button for later restore
+  f(el.dataset.arg, el);
+});
+render();
+})();
+</script>
+</body>
+</html>

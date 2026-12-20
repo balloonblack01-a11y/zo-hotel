@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Special Offers – Zo Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="site.css?v=1">
+</head>
+<body data-page="offers">
+<header class="topbar" id="topbar">
+  <a class="brand" href="index.html" id="logo"><span class="brand-mark" aria-hidden="true">Zo</span>Zo Hotel</a>
+  <nav class="bar-nav" id="barNav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="rooms.html">Rooms</a>
+    <a href="reserve.html">Booking</a>
+    <a href="cancel.html">Cancel Booking</a>
+  </nav>
+  <div class="bar-right">
+    <a class="btn" href="reserve.html" id="bookTop">Book a stay</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<main class="stage" style="--hero:url('img/photo-1571896349842-33c89424de2d.jpg')">
+  <div class="shade" aria-hidden="true"></div>
+  <div class="stage-ui">
+    <div class="intro">
+      <p class="eyebrow">Special offers</p>
+      <h1>Limited time offers. Grab yours now.</h1>
+      <p class="intro-sub">Only when you book directly with Zo Hotel.</p>
+    </div>
+    <div class="card-slot">
+<div class="concern-card"><p class="card-label">Offer code</p><p class="concern">Have a code?</p>
+<form id="codeForm"><label for="codeIn">Promo code</label><input id="codeIn" placeholder="EARLY20 or STAY3" autocomplete="off">
+<div class="chips"><button type="button" data-fill="EARLY20">EARLY20 · 20% off</button><button type="button" data-fill="STAY3">STAY3 · 15% off</button></div>
+<button class="btn card-cta" type="submit">Book with this code</button></form></div>
+    </div>
+  </div>
+</main>
+<!-- 3. OFFERS -->
+<section class="block offers"><div class="wrap">
+  <div class="grid g3">
+    <div class="offer"><div class="pct">20% OFF</div><h3>Early Bird</h3><p>Book 30+ days ahead and save on every night.</p><div><code>EARLY20</code></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small ghost" data-offer="EARLY20">Copy Code</button><a class="btn small" href="reserve.html?promo=EARLY20">Book With This Code</a></div></div>
+    <div class="offer"><div class="pct">15% OFF</div><h3>Stay Longer</h3><p>Stay 3 nights or more and get 15% off the room rate.</p><div><code>STAY3</code></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small ghost" data-offer="STAY3">Copy Code</button><a class="btn small" href="reserve.html?promo=STAY3">Book With This Code</a></div></div>
+    <div class="offer"><div class="pct">FREE</div><h3>Flexible Cancellation</h3><p>Change of plans? Cancel free up to 48 hours before check-in.</p><div><span class="tag gold">Included on every booking</span></div><a class="btn small" href="policy.html">See How It Works</a></div>
+  </div>
+</div></section>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">Zo</span>Zo Hotel</a><p class="foot-copy">A beautiful destination for an unforgettable stay. Zo Beach Resort Goa, Calangute.</p>
+      <form class="news" id="news"><label class="sr" for="nEmail">Email</label><input id="nEmail" type="email" placeholder="Your email for updates" required><button class="btn" type="submit">Subscribe</button></form></div>
+    <div><h4>Book</h4><a href="reserve.html">Find &amp; Reserve</a><a href="offers.html">Special Offers</a><a href="rooms.html">Rooms</a></div>
+    <div><h4>Manage</h4><a href="cancel.html">Manage / Cancel Booking</a><a href="policy.html">Cancellation Policy</a></div>
+    <div><h4>Contact</h4><a href="#">Contact us</a><a href="#">FAQs</a><a href="#">Privacy</a></div>
+  </div>
+  <div class="wrap copy">© <span id="year"></span> Zo Hotel. Demo website. Bookings are stored only in your browser.</div>
+</footer>
+<script src="script.js?v=6"></script>
+<script src="site.js?v=2"></script>
+</body>
+</html>
